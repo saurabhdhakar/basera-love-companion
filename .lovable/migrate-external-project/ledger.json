@@ -46,14 +46,14 @@
   "source": "Ola Maps (OLA_MAPS_API_KEY), Firebase (Firestore listings, Storage, Auth)",
   "outcome": "preserve",
   "status": "pending",
-  "next_action": "Ola Maps key and Firebase config needed from owner"
+  "next_action": "Ola Maps key working; Firebase config still needed from owner"
  },
  {
   "capability": "public endpoints",
   "source": "/api/public/ola-tiles map resource proxy",
   "outcome": "preserve",
-  "status": "pending",
-  "next_action": "/api/public/ola-tiles copied; returns 503 until OLA_MAPS_API_KEY is set"
+  "status": "verified",
+  "next_action": "none; /api/public/ola-tiles returns map style with the key hidden"
  },
  {
   "capability": "callbacks",
@@ -81,7 +81,7 @@
   "source": "OLA_MAPS_API_KEY; VITE_FIREBASE_* (public web config)",
   "outcome": "preserve",
   "status": "pending",
-  "next_action": "OLA_MAPS_API_KEY and Firebase web config to be requested securely"
+  "next_action": "OLA_MAPS_API_KEY set; Firebase web config still to be requested"
  },
  {
   "capability": "cutover",
