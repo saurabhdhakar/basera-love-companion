@@ -3128,9 +3128,20 @@ function openCatPage(fromForm){
 }
 function closeCatPage(){
   closeCatSubs(); document.getElementById('catPage').classList.remove('open');
-  if(!catPageFromForm) document.getElementById('homeNavBtn').classList.add('active');
+  if(!catPageFromForm){
+    /* Sell must never stay highlighted once Categories is closed. */
+    document.getElementById('postNavBtn').classList.remove('active');
+    document.getElementById('homeNavBtn').classList.add('active');
+  }
 }
-document.getElementById('catBack').addEventListener('click', closeCatPage);
+/* The tab the user was on before opening Sell, so Back returns there through the same tab handlers. */
+var catPageReturnTab = 'homeNavBtn';
+document.getElementById('catBack').addEventListener('click', function(){
+  if(catPageFromForm){ closeCatPage(); return; }
+  var tab = document.getElementById(catPageReturnTab) || document.getElementById('homeNavBtn');
+  catPageReturnTab = 'homeNavBtn';
+  tab.click();
+});
 document.getElementById('catGrid').addEventListener('click', function(e){
   var chip = e.target.closest('.cat-sub-chip');
   if(chip){ catPostTarget(chip.getAttribute('data-pick')); return; }
@@ -3346,7 +3357,11 @@ document.getElementById('commNext').addEventListener('click', function(){
   document.getElementById('pSpecs').style.display = 'none';
 });
 document.getElementById('pCatChange').addEventListener('click', function(){ openCatPage(true); });
-function openPost(){ closeAllScreens(); openCatPage(false); }
+function openPost(){
+  var current = document.querySelector('.bottomnav .nav-item.active');
+  if(current && current.id && current.id !== 'postNavBtn') catPageReturnTab = current.id;
+  closeAllScreens(); openCatPage(false);
+}
 document.getElementById('postNavBtn').addEventListener('click', openPost);
 function selectPostCat(cat){
   state.postCat = cat;
@@ -3718,6 +3733,7 @@ function closeAllScreens(){
   document.getElementById('chatsListScreen').classList.remove('open');
   document.getElementById('chatDetailScreen').classList.remove('open');
   /* Leaving Sell through the bottom navigation must not keep Categories on top. */
+  closeCatSubs(); catPageFromForm = false;
   document.getElementById('catPage').classList.remove('open');
   document.getElementById('homeNavBtn').classList.add('active');
   document.getElementById('profileNavBtn').classList.remove('active');

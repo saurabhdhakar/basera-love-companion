@@ -51,3 +51,37 @@ it('keeps the active primary navigation tab in sync across all five screens', ()
   expect(document.querySelector('#catPage')!.classList.contains('open')).toBe(false);
   expect(document.querySelector('#myAdsScreen')!.classList.contains('open')).toBe(true);
 });
+
+it('returns from Categories to the previous tab with the back arrow and never leaves Sell highlighted', () => {
+  const document = openMarketplace();
+  const activeTabs = () =>
+    [...document.querySelectorAll('.bottomnav .nav-item.active')].map((item) => item.id);
+  const click = (id: string) => document.querySelector<HTMLButtonElement>(id)!.click();
+  const isOpen = (id: string) => document.querySelector(id)!.classList.contains('open');
+
+  click('#postNavBtn');
+  click('#catBack');
+  expect(isOpen('#catPage')).toBe(false);
+  expect(activeTabs()).toEqual(['homeNavBtn']);
+
+  const tabs: Array<[string, string]> = [
+    ['chatsNavBtn', '#chatsListScreen'],
+    ['myAdsNavBtn', '#myAdsScreen'],
+    ['profileNavBtn', '#profileScreen'],
+  ];
+  for (const [tab, screen] of tabs) {
+    click('#' + tab);
+    click('#postNavBtn');
+    expect(activeTabs()).toEqual(['postNavBtn']);
+    click('#catBack');
+    expect(isOpen('#catPage')).toBe(false);
+    expect(isOpen(screen)).toBe(true);
+    expect(activeTabs()).toEqual([tab]);
+
+    click('#postNavBtn');
+    click('#homeNavBtn');
+    expect(isOpen('#catPage')).toBe(false);
+    expect(isOpen(screen)).toBe(false);
+    expect(activeTabs()).toEqual(['homeNavBtn']);
+  }
+});
