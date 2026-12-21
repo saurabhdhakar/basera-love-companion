@@ -28,5 +28,5 @@
 - [x] Verify screen transitions and layout.
 - Phone sign-in is unavailable in the existing app; no SMS setup was requested.
 - Legal links open notices until the owner supplies official Terms and Conditions and Privacy Policy.
-- [ ] Imported from GitHub: map key (OLA_MAPS_API_KEY) needed for location search and maps.
+- [ ] Ola Maps key is saved as OLA_MAPS_API_KEY but Ola Maps rejects it (Unauthorized); waiting on a working key from the owner.
 - [ ] Imported from GitHub: banner rows and listing data from the old project are not in the code; waiting on the owner.
