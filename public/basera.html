@@ -985,11 +985,11 @@ header.top .brand,header.top .loc-btn,header.top .header-tool,header.top .search
 #chatsListScreen .app-header{background:#FFFFFF;color:#0F294A;border:0;border-bottom:1px solid #E2E8F0}
 #chatsListScreen .app-header .ma-title,#chatsListScreen .app-header .p-back{color:#0F294A}
 #myAdsScreen .mx-head{background:#FFFFFF;color:#0F294A;border-bottom:1px solid #E2E8F0}
-#myAdsScreen .mx-plus-icon{color:#0F294A}
+#myAdsScreen .mx-head .mx-plus .mx-plus-icon{color:#0F294A}
 #profileScreen .profile-header{background:#FFFFFF!important;color:#0F294A!important;border-bottom:1px solid #E2E8F0}
 #profileScreen .profile-header #profileBack{color:#0F294A!important}
 #profileScreen .profile-header .brand{color:#0F294A!important}
-#catPage .cat-page-head{background:#FFFFFF;border-bottom:1px solid #E2E8F0}
+#catPage .cat-page-head{background:#FFFFFF;color:#0F294A;border-bottom:1px solid #E2E8F0}
 #catPage .cat-page-head h2,#catPage .cat-back{color:#0F294A!important}
 
 .bottomnav{background:#FFFFFF;border-top:1px solid #E2E8F0}
@@ -998,13 +998,15 @@ header.top .brand,header.top .loc-btn,header.top .header-tool,header.top .search
 .bottomnav .nav-item svg{fill:none!important}
 .bottomnav .post-btn{background:#EA580C;color:#FFFFFF;box-shadow:0 6px 14px rgba(234,88,12,.28)}
 .bottomnav .post-btn svg path{stroke:#FFFFFF!important}
-#postNavBtn.active .post-btn{outline:3px solid #DBEAFE;outline-offset:2px}
+#postNavBtn.active .post-btn{outline:3px solid rgba(37,99,235,.38);outline-offset:2px}
 body.chat-list-open .bottomnav .nav-item{color:#1E293B!important}
 body.chat-list-open .bottomnav .nav-item.active{color:#2563EB!important;font-weight:700}
 body:has(#chatsListScreen.open) .bottomnav{z-index:60}
 body:has(#myAdsScreen.open) .bottomnav,body:has(#profileScreen.open) .bottomnav{z-index:56}
 body:has(#catPage.open) .bottomnav{z-index:121}
 #catPage .cat-grid{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+/* Keep content clear of the fixed bottom navigation on the primary screens. */
+body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 </style>
 <link rel="stylesheet" href="/property-details.css">
 <link rel="stylesheet" href="/property-posting.css">
@@ -3715,6 +3717,8 @@ function closeAllScreens(){
   document.getElementById('billingScreen').classList.remove('open');
   document.getElementById('chatsListScreen').classList.remove('open');
   document.getElementById('chatDetailScreen').classList.remove('open');
+  /* Leaving Sell through the bottom navigation must not keep Categories on top. */
+  document.getElementById('catPage').classList.remove('open');
   document.getElementById('homeNavBtn').classList.add('active');
   document.getElementById('profileNavBtn').classList.remove('active');
   document.getElementById('myAdsNavBtn').classList.remove('active');

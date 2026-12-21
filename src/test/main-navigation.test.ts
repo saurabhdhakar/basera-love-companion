@@ -45,4 +45,9 @@ it('keeps the active primary navigation tab in sync across all five screens', ()
   document.querySelector<HTMLButtonElement>('#postNavBtn')!.click();
   expect(activeTab()).toBe('postNavBtn');
   expect(document.querySelector('#catPage')!.classList.contains('open')).toBe(true);
+
+  document.querySelector<HTMLButtonElement>('#myAdsNavBtn')!.click();
+  expect(activeTab()).toBe('myAdsNavBtn');
+  expect(document.querySelector('#catPage')!.classList.contains('open')).toBe(false);
+  expect(document.querySelector('#myAdsScreen')!.classList.contains('open')).toBe(true);
 });
