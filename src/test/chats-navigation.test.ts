@@ -57,3 +57,42 @@ it('keeps valid saved messages visible in the chat list', () => {
 
   expect(document.querySelector('[data-cid="room1"] .cr-preview')!.textContent).toBe('Is the room available?');
 });
+
+function openRoom(savedChats: string, id: string) {
+  const document = openMarketplace(savedChats);
+  document.querySelector<HTMLElement>(`[data-cid="${id}"]`)!.click();
+  document.querySelector<HTMLButtonElement>('#continueChatBtn')!.click();
+  return document;
+}
+
+it('shows the empty state in a chatroom with no messages and adds no invented ones', () => {
+  const document = openRoom(JSON.stringify({ room1: { title: 'Sunshine Room', price: 6500, ownerName: 'Asha', messages: [] } }), 'room1');
+
+  expect(document.querySelector('#chatMessages')!.textContent).toBe('No messages yet. Start the conversation!');
+  expect(document.querySelector('#chatHeaderName')!.textContent).toBe('Asha');
+  expect(document.querySelector('#chatListingBar')!.textContent).toContain('Sunshine Room');
+  expect(document.querySelector('#chatListingBar')!.textContent).toContain('₹6,500');
+});
+
+it('sends a quick reply as one outgoing message', () => {
+  const document = openRoom(JSON.stringify({ room1: { title: 'Sunshine Room', price: 6500, ownerName: 'Asha', messages: [] } }), 'room1');
+  const pills = [...document.querySelectorAll<HTMLButtonElement>('#chatQuickReplies button')];
+  expect(pills.map((pill) => pill.textContent)).toEqual(['Is it still available?', 'When can I visit?', 'Is rent negotiable?']);
+
+  pills[1]!.click();
+
+  const bubbles = document.querySelectorAll('#chatMessages .cr-msg');
+  expect(bubbles).toHaveLength(1);
+  expect(bubbles[0]!.classList.contains('me')).toBe(true);
+  expect(bubbles[0]!.textContent).toContain('When can I visit?');
+  expect(document.querySelector('#chatMessages .cr-date')!.textContent).toBe('Today');
+});
+
+it('returns from a chatroom to the Chats list with the back arrow', () => {
+  const document = openRoom(JSON.stringify({ room1: { title: 'Sunshine Room', price: 6500, ownerName: 'Asha', messages: [] } }), 'room1');
+
+  document.querySelector<HTMLButtonElement>('#chatDetailBack')!.click();
+
+  expect(document.querySelector('#chatDetailScreen')!.classList.contains('open')).toBe(false);
+  expect(document.querySelector('#chatsListScreen')!.classList.contains('open')).toBe(true);
+});

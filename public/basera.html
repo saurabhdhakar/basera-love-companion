@@ -1007,6 +1007,47 @@ body.chat-list-open .bottomnav .nav-item.active{color:#2563EB!important;font-wei
 body:has(#chatsListScreen.open) .bottomnav{z-index:60}
 body:has(#myAdsScreen.open) .bottomnav,body:has(#profileScreen.open) .bottomnav{z-index:56}
 body:has(#catPage.open) .bottomnav{z-index:121}
+/* Chatroom: full-screen, own scroll area, main menu hidden so the input bar sits at the bottom. */
+body:has(#chatDetailScreen.open) .bottomnav{display:none}
+#chatDetailScreen{display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding-bottom:0;background:#F5F7FB;color:#0F294A;z-index:62}
+#chatDetailScreen .cr-head{display:flex;align-items:center;gap:12px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));background:#FFFFFF;flex:0 0 auto}
+#chatDetailScreen .p-back{color:#0F294A!important;cursor:pointer}
+.cr-avatar{position:relative;width:46px;height:46px;flex:0 0 auto}
+.cr-avatar-img{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#DCE9FB;color:#0F294A;display:grid;place-items:center;font-size:18px;font-weight:800}
+.cr-avatar-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cr-dot{position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:#16A34A;border:2px solid #FFFFFF;display:none}
+.cr-avatar.online .cr-dot{display:block}
+.cr-who{flex:1;min-width:0}
+.cr-name{font-size:17px;font-weight:800;color:#0F294A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr-status{display:flex;align-items:center;gap:6px;font-size:13px;color:#64748B;margin-top:2px}
+.cr-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#94A3B8}
+.cr-status.online:before{background:#16A34A}
+.cr-call{width:44px;height:44px;border-radius:50%;background:#E8F1FE;color:#0F294A;display:grid;place-items:center;flex:0 0 auto;border:0}
+.cr-property{display:flex;align-items:center;gap:14px;margin:0 12px 12px;padding:10px;border-radius:18px;background:#E8F1FE;flex:0 0 auto;box-shadow:0 0 0 12px #FFFFFF}
+.cr-property-thumb{width:68px;height:56px;border-radius:12px;overflow:hidden;flex:0 0 auto;background:#DCE9FB}
+.cr-property-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cr-property-text{min-width:0;padding-left:14px;border-left:1.5px solid #C5D6EE}
+.cr-property-text b{display:block;font-size:15.5px;font-weight:800;color:#0F294A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr-property-text span{display:block;font-size:16px;font-weight:800;color:#F97316;margin-top:2px}
+.cr-messages{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 14px 10px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.cr-empty{margin:auto;text-align:center;font-size:14px;color:#64748B;padding:24px}
+.cr-date{align-self:center;font-size:12px;font-weight:600;color:#475569;background:#E6ECF5;border-radius:999px;padding:5px 14px}
+.cr-msg{max-width:80%;padding:10px 14px;border-radius:20px;font-size:15px;line-height:1.4;word-break:break-word}
+.cr-msg.them{align-self:flex-start;background:#FFFFFF;color:#0F294A;box-shadow:0 1px 3px rgba(15,41,74,.08)}
+.cr-msg.me{align-self:flex-end;background:#0F294A;color:#FFFFFF}
+.cr-meta{display:flex;align-items:center;gap:5px;font-size:11.5px;margin-top:3px;color:#8492A6}
+.cr-msg.me .cr-meta{justify-content:flex-end;color:#CBD5E1}
+.cr-meta svg{color:#60A5FA}
+.cr-quick{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;flex:0 0 auto;scrollbar-width:none}
+.cr-quick::-webkit-scrollbar{display:none}
+.cr-quick button{flex:0 0 auto;background:#FFFFFF;border:1px solid #D5E0F0;color:#0F294A;font-size:13.5px;font-weight:500;padding:9px 14px;border-radius:999px;white-space:nowrap}
+.cr-input{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#FFFFFF;flex:0 0 auto}
+.cr-input input{flex:1;min-width:0;height:46px;padding:0 16px;border:1px solid #D5E0F0;border-radius:999px;background:#FFFFFF;color:#0F294A;font-size:15px;outline:none}
+.cr-input input:focus{border-color:#2563EB}
+.cr-input input::placeholder{color:#94A3B8}
+.cr-attach,.cr-send{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;border:0}
+.cr-attach{background:#E8F1FE;color:#0F294A}
+.cr-send{background:#F97316;color:#FFFFFF;box-shadow:0 6px 14px rgba(249,115,22,.35)}
 #catPage .cat-grid{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 /* Keep content clear of the fixed bottom navigation on the primary screens. */
 body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
@@ -1404,22 +1445,19 @@ body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env
 
 <!-- CHAT DETAIL SCREEN -->
 <div class="app-screen light" id="chatDetailScreen">
-  <div class="chat-header">
-    <span id="chatDetailBack" class="p-back dark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:block"><path d="M20 12H4.5M10.5 5.5 4 12l6.5 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <div class="chat-header-thumb" id="chatHeaderThumb"></div>
-    <div class="chat-header-name" id="chatHeaderName">Basera User</div>
-    <button class="chat-call-btn" id="chatCallBtn">📞 <span data-i18n="chat_call_word">कॉल करें</span></button>
-    <span class="chat-overflow" id="chatOverflowBtn">⋮</span>
+  <div class="cr-head">
+    <button type="button" id="chatDetailBack" class="p-back dark" aria-label="Back to chats"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:block"><path d="M20 12H4.5M10.5 5.5 4 12l6.5 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="cr-avatar"><div class="cr-avatar-img" id="chatHeaderThumb"></div><i class="cr-dot" id="chatHeaderDot"></i></div>
+    <div class="cr-who"><div class="cr-name" id="chatHeaderName"></div><div class="cr-status" id="chatHeaderStatus"></div></div>
+    <button type="button" class="cr-call" id="chatCallBtn" aria-label="Call"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 3 5-3 3c1 3 3 5 6 6l3-3 5 3c0 3-2 5-5 4C9 19 5 15 3 8c-1-3 1-5 4-5Z"/></svg></button>
   </div>
-  <div class="chat-listing-bar" id="chatListingBar"></div>
-  <div class="chat-verify-banner" id="chatVerifyBanner">
-    <span>🛡️ <span data-i18n="chat_verified_q">Is this seller Verified?</span></span>
-    <span class="cv-cta" data-i18n="chat_check_now">Check Now ›</span>
-  </div>
-  <div class="chat-messages" id="chatMessages"></div>
-  <div class="chat-input-row">
-    <input id="chatInput" data-i18n-ph="chat_input_ph" placeholder="यहां लिखें">
-    <button id="chatSendBtn">➤</button>
+  <div class="cr-property" id="chatListingBar"></div>
+  <div class="cr-messages" id="chatMessages" aria-live="polite"></div>
+  <div class="cr-quick" id="chatQuickReplies"></div>
+  <div class="cr-input">
+    <button type="button" class="cr-attach" id="chatAttachBtn" aria-label="Add attachment"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <input id="chatInput" data-i18n-ph="chat_input_ph" placeholder="Type a message..." autocomplete="off">
+    <button type="button" class="cr-send" id="chatSendBtn" aria-label="Send message"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5-7.5-4L21 3Z"/></svg></button>
   </div>
 </div>
 
@@ -1868,7 +1906,7 @@ var I18N = {
     chat_call_word:"कॉल करें",
     chat_verified_q:"क्या यह विक्रेता वेरिफाइड है?",
     chat_check_now:"अभी देखें ›",
-    chat_input_ph:"यहां लिखें",
+    chat_input_ph:"संदेश लिखें...", chat_no_messages:"अभी कोई संदेश नहीं। बातचीत शुरू करें!", chat_today:"आज", chat_yesterday:"कल", chat_online:"ऑनलाइन", chat_offline:"ऑफ़लाइन", chat_qr_available:"क्या यह अभी उपलब्ध है?", chat_qr_visit:"मैं कब देखने आ सकता हूँ?", chat_qr_negotiable:"क्या किराया कम हो सकता है?", chat_attach_soon:"फ़ोटो भेजना जल्द आ रहा है",
     chat_starter_msg:"नमस्ते, मैंने आपकी लिस्टिंग देखी — क्या यह अभी भी उपलब्ध है?",
     chat_seller_reply1:"जी हाँ",
     chat_seller_reply2_prefix:"मुझसे संपर्क करें: ",
@@ -2112,7 +2150,7 @@ var I18N = {
     chat_call_word:"Call",
     chat_verified_q:"Is this seller Verified?",
     chat_check_now:"Check Now ›",
-    chat_input_ph:"Type here",
+    chat_input_ph:"Type a message...", chat_no_messages:"No messages yet. Start the conversation!", chat_today:"Today", chat_yesterday:"Yesterday", chat_online:"Online", chat_offline:"Offline", chat_qr_available:"Is it still available?", chat_qr_visit:"When can I visit?", chat_qr_negotiable:"Is rent negotiable?", chat_attach_soon:"Sending photos is coming soon",
     chat_starter_msg:"Hi, I came across your listing — is it still available?",
     chat_seller_reply1:"Yes",
     chat_seller_reply2_prefix:"Contact me: ",
@@ -3988,7 +4026,7 @@ function applyLanguage(code){
   if(document.getElementById('chatDetailScreen').classList.contains('open') && typeof getChats === 'function'){
     var lid = document.getElementById('chatDetailScreen').getAttribute('data-listing');
     var c = getChats()[lid];
-    if(c) renderChatMessages(c);
+    if(c) renderChatRoom(c);
   }
 }
 
@@ -4429,6 +4467,7 @@ function getOrCreateChat(l){
       listingId: l.id, title: l.title, price: l.price,
       thumb: (l.photos && l.photos.length) ? l.photos[0] : null,
       gradient: l.gradient, ownerName: l.ownerName || 'Owner', phone: l.phone,
+      ownerPhoto: window.BaseraPropertyDetails ? window.BaseraPropertyDetails.model(l).avatar : '',
       messages: [], repliedOnce: false
     };
     saveChats(chats);
@@ -4577,25 +4616,54 @@ document.getElementById('continueChatBtn').addEventListener('click', function(){
   }
 });
 
+function chatEsc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var CHAT_QUICK_REPLIES = ['chat_qr_available','chat_qr_visit','chat_qr_negotiable'];
+function chatDayLabel(time){
+  var day = new Date(time); day.setHours(0,0,0,0);
+  var today = new Date(); today.setHours(0,0,0,0);
+  var diff = Math.round((today - day) / 86400000);
+  if(diff === 0) return t('chat_today');
+  if(diff === 1) return t('chat_yesterday');
+  return day.toLocaleDateString(currentLang==='hi'?'hi-IN':'en-IN', {day:'numeric', month:'short', year:'numeric'});
+}
 function renderChatMessages(chat){
   var box = document.getElementById('chatMessages');
   if(!chat.messages.length){
-    box.innerHTML = '<div class="msg-row me"><div class="msg-bubble" id="starterMsgChip" style="cursor:pointer; background:var(--card); border:1px dashed var(--line); color:var(--marigold-dark);">💬 '+t('chat_starter_msg')+'</div></div>';
-    var chip = document.getElementById('starterMsgChip');
-    if(chip) chip.addEventListener('click', function(){
-      document.getElementById('chatInput').value = t('chat_starter_msg');
-    });
+    box.innerHTML = '<div class="cr-empty">'+chatEsc(t('chat_no_messages'))+'</div>';
     return;
   }
-  var initials = (chat.ownerName||'U').charAt(0).toUpperCase();
+  var ticks = '<svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Read"><path d="m1 6 3 3 6-8M7 9l1 0 6-8"/></svg>';
+  var lastDay = '';
   box.innerHTML = chat.messages.map(function(m){
-    var timeStr = new Date(m.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-    if(m.from === 'me'){
-      return '<div class="msg-row me"><div><div class="msg-bubble">'+m.text+'</div><span class="msg-time">'+timeStr+' ✓✓</span></div></div>';
+    var html = '', timeStr = '';
+    if(m.time){
+      var day = chatDayLabel(m.time);
+      if(day !== lastDay){ html += '<div class="cr-date">'+chatEsc(day)+'</div>'; lastDay = day; }
+      timeStr = new Date(m.time).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
     }
-    return '<div class="msg-row them"><div class="msg-avatar">'+initials+'</div><div><div class="msg-bubble">'+m.text+'</div><span class="msg-time">'+timeStr+'</span></div></div>';
+    var mine = m.from === 'me';
+    return html+'<div class="cr-msg '+(mine?'me':'them')+'"><div>'+chatEsc(m.text)+'</div><div class="cr-meta"><span>'+chatEsc(timeStr)+'</span>'+(mine?ticks:'')+'</div></div>';
   }).join('');
+  /* Always land on the newest message. */
   box.scrollTop = box.scrollHeight;
+}
+function renderChatRoom(chat){
+  var photo = typeof chat.ownerPhoto === 'string' && /^(https:\/\/|\/[^\/])/.test(chat.ownerPhoto) ? chat.ownerPhoto : '';
+  var online = chat.online === true;
+  document.getElementById('chatHeaderThumb').innerHTML = photo ? '<img src="'+chatEsc(photo)+'" alt="">' : chatEsc((chat.ownerName||'U').trim().charAt(0).toUpperCase());
+  document.getElementById('chatHeaderThumb').parentNode.classList.toggle('online', online);
+  document.getElementById('chatHeaderName').textContent = chat.ownerName;
+  var status = document.getElementById('chatHeaderStatus');
+  status.textContent = t(online ? 'chat_online' : 'chat_offline');
+  status.classList.toggle('online', online);
+  document.getElementById('chatCallBtn').style.display = chat.phone ? '' : 'none';
+  var price = chat.price !== '' && chat.price != null && isFinite(Number(chat.price)) ? fmtPrice(Number(chat.price))+t('per_month') : '';
+  document.getElementById('chatListingBar').innerHTML = '<div class="cr-property-thumb">'+chatThumbHTML(chat)+'</div>'+
+    '<div class="cr-property-text"><b>'+chatEsc(chat.title)+'</b>'+(price?'<span>'+chatEsc(price)+'</span>':'')+'</div>';
+  document.getElementById('chatQuickReplies').innerHTML = CHAT_QUICK_REPLIES.map(function(key){
+    return '<button type="button" data-quick="'+key+'">'+chatEsc(t(key))+'</button>';
+  }).join('');
+  renderChatMessages(chat);
 }
 
 function showChatDetail(listingId){
@@ -4605,11 +4673,7 @@ function showChatDetail(listingId){
   closeAllScreens();
   document.getElementById('chatDetailScreen').classList.add('open');
   document.getElementById('chatDetailScreen').setAttribute('data-listing', listingId);
-  document.getElementById('chatHeaderThumb').innerHTML = chatThumbHTML(chat);
-  document.getElementById('chatHeaderName').textContent = chat.ownerName;
-  document.getElementById('chatListingBar').innerHTML = '<b>'+chat.title+'</b><span>'+fmtPrice(chat.price)+'</span>';
-  renderChatMessages(chat);
-  setTimeout(function(){ document.getElementById('chatInput').focus(); }, 250);
+  renderChatRoom(chat);
 }
 
 document.getElementById('chatDetailBack').addEventListener('click', function(){
@@ -4625,12 +4689,16 @@ document.getElementById('chatCallBtn').addEventListener('click', function(){
   var chat = getChats()[listingId];
   if(chat) handleCallOwner(chat.phone);
 });
-document.getElementById('chatOverflowBtn').addEventListener('click', function(){ showToast(t('toast_overflow_soon')); });
-document.getElementById('chatVerifyBanner').addEventListener('click', function(){ showToast(t('toast_verify_soon')); });
+document.getElementById('chatAttachBtn').addEventListener('click', function(){ showToast(t('chat_attach_soon')); });
+document.getElementById('chatQuickReplies').addEventListener('click', function(e){
+  var pill = e.target.closest('[data-quick]');
+  if(pill) sendChatMessage(t(pill.getAttribute('data-quick')));
+});
 
-function sendChatMessage(){
+function sendChatMessage(quickText){
   var input = document.getElementById('chatInput');
-  var text = input.value.trim();
+  var typed = typeof quickText !== 'string';
+  var text = (typed ? input.value : quickText).trim();
   if(!text) return;
   var listingId = document.getElementById('chatDetailScreen').getAttribute('data-listing');
   var chats = getChats();
@@ -4638,31 +4706,10 @@ function sendChatMessage(){
   if(!chat) return;
   chat.messages.push({ from:'me', text:text, time:Date.now() });
   saveChats(chats);
-  input.value = '';
+  if(typed) input.value = '';
   renderChatMessages(chat);
-
-  if(!chat.repliedOnce){
-    chat.repliedOnce = true;
-    saveChats(chats);
-    setTimeout(function(){
-      var c2 = getChats()[listingId]; if(!c2) return;
-      c2.messages.push({ from:'them', text:t('chat_seller_reply1'), time:Date.now() });
-      saveChats(getChats());
-      if(document.getElementById('chatDetailScreen').classList.contains('open') && document.getElementById('chatDetailScreen').getAttribute('data-listing')===listingId){
-        renderChatMessages(c2);
-      }
-      setTimeout(function(){
-        var c3 = getChats()[listingId]; if(!c3) return;
-        c3.messages.push({ from:'them', text:t('chat_seller_reply2_prefix')+c3.phone, time:Date.now() });
-        var allChats = getChats(); allChats[listingId] = c3; saveChats(allChats);
-        if(document.getElementById('chatDetailScreen').classList.contains('open') && document.getElementById('chatDetailScreen').getAttribute('data-listing')===listingId){
-          renderChatMessages(c3);
-        }
-      }, 1600);
-    }, 1400);
-  }
 }
-document.getElementById('chatSendBtn').addEventListener('click', sendChatMessage);
+document.getElementById('chatSendBtn').addEventListener('click', function(){ sendChatMessage(); });
 document.getElementById('chatInput').addEventListener('keydown', function(e){
   if(e.key === 'Enter'){ sendChatMessage(); }
 });
