@@ -1023,7 +1023,8 @@ body:has(#chatDetailScreen.open) .bottomnav{display:none}
 .cr-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#94A3B8}
 .cr-status.online:before{background:#16A34A}
 .cr-call{width:44px;height:44px;border-radius:50%;background:#E8F1FE;color:#0F294A;display:grid;place-items:center;flex:0 0 auto;border:0}
-.cr-property{display:flex;align-items:center;gap:14px;margin:0 12px 12px;padding:10px;border-radius:18px;background:#E8F1FE;flex:0 0 auto;box-shadow:0 0 0 12px #FFFFFF}
+.cr-property{display:flex;align-items:center;gap:14px;padding:10px;border-radius:18px;background:#E8F1FE;}
+.cr-property-wrap{background:#FFFFFF;padding:0 12px 12px;flex:0 0 auto}
 .cr-property-thumb{width:68px;height:56px;border-radius:12px;overflow:hidden;flex:0 0 auto;background:#DCE9FB}
 .cr-property-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .cr-property-text{min-width:0;padding-left:14px;border-left:1.5px solid #C5D6EE}
@@ -1451,7 +1452,7 @@ body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env
     <div class="cr-who"><div class="cr-name" id="chatHeaderName"></div><div class="cr-status" id="chatHeaderStatus"></div></div>
     <button type="button" class="cr-call" id="chatCallBtn" aria-label="Call"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 3 5-3 3c1 3 3 5 6 6l3-3 5 3c0 3-2 5-5 4C9 19 5 15 3 8c-1-3 1-5 4-5Z"/></svg></button>
   </div>
-  <div class="cr-property" id="chatListingBar"></div>
+  <div class="cr-property-wrap"><div class="cr-property" id="chatListingBar"></div></div>
   <div class="cr-messages" id="chatMessages" aria-live="polite"></div>
   <div class="cr-quick" id="chatQuickReplies"></div>
   <div class="cr-input">
