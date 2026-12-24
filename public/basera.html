@@ -1054,6 +1054,7 @@ body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env
 <link rel="stylesheet" href="/property-posting.css">
 <link rel="stylesheet" href="/photo-step.css">
 <link rel="stylesheet" href="/my-ads.css">
+<link rel="stylesheet" href="/edit-profile.css">
 </head>
 <body>
 
@@ -1263,7 +1264,7 @@ body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env
     <div class="account-row"><h2 data-i18n="profile_title">मेरा खाता</h2><span class="edit-link" id="editProfileLink" data-i18n="profile_edit">प्रोफ़ाइल देखें और संपादित करें</span></div>
 
     <div class="user-card">
-      <div class="user-avatar"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#fff"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="#fff"/></svg></div>
+      <div class="user-avatar" id="profileAvatar"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#fff"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="#fff"/></svg></div>
       <div class="user-info"><b id="profileName">Basera User</b><span data-i18n="profile_phone_status">+91 XXXXX XXXXX · Not verified</span></div>
       <span class="edit-pencil">✎</span>
     </div>
@@ -1364,6 +1365,44 @@ body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env
     <label class="f" for="maEdCity">City <i>*</i></label><input id="maEdCity">
     <label class="f" for="maEdDesc">Description <i>*</i></label><textarea id="maEdDesc" maxlength="4096"></textarea>
   </div>
+</div>
+
+<!-- EDIT PROFILE SCREEN -->
+<div class="app-screen" id="editProfileScreen">
+  <div class="ep-head">
+    <button type="button" class="ep-back" id="editProfileBack" aria-label="Back"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H4.5M10.5 5.5 4 12l6.5 6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h2 data-i18n="ep_title">Edit Profile</h2>
+  </div>
+  <div class="ep-scroll">
+    <div class="ep-card">
+      <button type="button" class="ep-photo" id="epPhotoBtn" aria-label="Change Profile Photo">
+        <img id="epPhotoImg" alt="" hidden>
+        <svg class="ep-ph" id="epPhotoPh" width="72" height="72" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg>
+        <span class="ep-cam"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.2-2h6.6l1.2 2h2A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.500 19h-13A1.5 1.5 0 0 1 4 17.500v-9Z" fill="currentColor"/><circle cx="12" cy="13" r="3.1" stroke="#0b1f5c" stroke-width="1.8"/></svg></span>
+      </button>
+      <button type="button" class="ep-change" id="epChangePhoto" data-i18n="ep_change_photo">Change Profile Photo</button>
+      <input type="file" id="epPhotoFile" accept="image/*" hidden>
+
+      <div class="ep-field">
+        <label class="ep-label" for="epName"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="7.500" r="4.200" fill="currentColor"/><path d="M3.500 21c0-4.700 3.800-7.500 8.500-7.500s8.500 2.800 8.500 7.500Z" fill="currentColor"/></svg><span data-i18n="ep_name">Full Name</span></label>
+        <div class="ep-input"><input id="epName" type="text" maxlength="100" autocomplete="name" data-i18n-ph="ep_name_ph" placeholder="Enter your full name"></div>
+      </div>
+
+      <div class="ep-field">
+        <label class="ep-label" for="epPhone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.600 2.800 9 2.300c.500-.100 1 .200 1.200.700l1.300 3.300c.200.400 0 .900-.300 1.200L9.500 9c1.100 2.400 3 4.300 5.500 5.500l1.500-1.700c.300-.400.800-.500 1.200-.300l3.300 1.300c.500.200.800.700.700 1.200l-.500 2.400c-.200.800-.900 1.400-1.800 1.300C10.500 18 5 12.500 5.300 4.600c0-.900.500-1.600 1.300-1.800Z" fill="currentColor"/></svg><span data-i18n="ep_phone">Mobile Number</span></label>
+        <div class="ep-input"><input id="epPhone" type="tel" readonly aria-readonly="true" data-i18n-ph="ep_phone_ph" placeholder="No mobile number added">
+          <span class="ep-verified" id="epVerified" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.300 3.300 3.300L17 9" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ep_verified">Verified</span></span>
+        </div>
+      </div>
+
+      <div class="ep-field">
+        <label class="ep-label" for="epEmail"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="1.500" fill="currentColor"/><path d="m3.500 6.500 8.500 6.500 8.500-6.500M3.500 18l6-5.500M20.500 18l-6-5.500" stroke="#fff" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ep_email">Email Address (Optional)</span></label>
+        <div class="ep-input"><input id="epEmail" type="email" maxlength="254" autocomplete="email" inputmode="email" data-i18n-ph="ep_email_ph" placeholder="Enter your email address"></div>
+      </div>
+      <p class="ep-error" id="epError" role="alert"></p>
+    </div>
+  </div>
+  <div class="ep-foot"><button type="button" class="ep-save" id="epSave" data-i18n="ep_save">Save Changes</button></div>
 </div>
 
 <!-- SETTINGS SCREEN -->
@@ -1915,7 +1954,11 @@ var I18N = {
     si_tip5:"खरीदार या विक्रेता से मिलते समय आवश्यक सावधानियाँ बरतें।",
     toast_overflow_soon:"और विकल्प जल्द आ रहे हैं",
     toast_verify_soon:"वेरिफिकेशन फ्लो जल्द आ रहा है — फ्री रहेगा",
-    toast_edit_soon:"प्रोफ़ाइल एडिट जल्द आ रहा है",
+    ep_title:"प्रोफ़ाइल संपादित करें", ep_change_photo:"प्रोफ़ाइल फोटो बदलें", ep_name:"पूरा नाम", ep_name_ph:"अपना पूरा नाम लिखें",
+    ep_phone:"मोबाइल नंबर", ep_phone_ph:"कोई मोबाइल नंबर नहीं जोड़ा गया", ep_verified:"सत्यापित",
+    ep_email:"ईमेल पता (वैकल्पिक)", ep_email_ph:"अपना ईमेल पता लिखें", ep_save:"बदलाव सेव करें",
+    ep_saved:"प्रोफ़ाइल सफलतापूर्वक अपडेट हो गई", ep_err_name:"कृपया अपना पूरा नाम लिखें।", ep_err_email:"कृपया सही ईमेल पता लिखें।",
+    ep_err_photo:"यह फोटो इस्तेमाल नहीं हो सकी। कृपया दूसरी फोटो चुनें।", ep_err_save:"प्रोफ़ाइल सेव नहीं हो सकी। कृपया छोटी फोटो चुनें।",
     toast_tip:"टिप: असली फोटो और सही किराया डालने से 3x ज़्यादा रिप्लाई मिलते हैं",
     toast_fill_required:"कृपया शीर्षक, इलाका, कीमत और फोन नंबर भरें",
     toast_filters_applied_suffix:" फ़िल्टर लागू हो गए",
@@ -2158,7 +2201,11 @@ var I18N = {
     si_tip5:"Take necessary precautions when meeting a buyer or seller.",
     toast_overflow_soon:"More options coming soon",
     toast_verify_soon:"Verification flow coming soon — will stay free",
-    toast_edit_soon:"Profile editing coming soon",
+    ep_title:"Edit Profile", ep_change_photo:"Change Profile Photo", ep_name:"Full Name", ep_name_ph:"Enter your full name",
+    ep_phone:"Mobile Number", ep_phone_ph:"No mobile number added", ep_verified:"Verified",
+    ep_email:"Email Address (Optional)", ep_email_ph:"Enter your email address", ep_save:"Save Changes",
+    ep_saved:"Profile updated successfully", ep_err_name:"Please enter your full name.", ep_err_email:"Please enter a valid email address.",
+    ep_err_photo:"Could not use this photo. Please try another one.", ep_err_save:"Could not save your profile. Please try a smaller photo.",
     toast_tip:"Tip: real photos and the right rent get you 3x more replies",
     toast_fill_required:"Please fill title, locality, price and phone",
     toast_filters_applied_suffix:" filters applied",
@@ -4247,9 +4294,87 @@ document.getElementById('savePasswordBtn').addEventListener('click', function(){
 document.querySelector('.verify-banner').addEventListener('click', function(){
   showToast(t('toast_verify_soon'));
 });
-document.getElementById('editProfileLink').addEventListener('click', function(){
-  showToast(t('toast_edit_soon'));
+/* ---------------- EDIT PROFILE ---------------- */
+var epPhotoDraft = '';
+function readSavedProfile(){
+  try{ var p = JSON.parse(localStorage.getItem('basera_profile') || '{}'); return p && typeof p === 'object' ? p : {}; }catch(err){ return {}; }
+}
+function signedInUser(){ return (fbAuth && fbAuth.currentUser) || null; }
+function applyProfileToAccount(){
+  var p = readSavedProfile(), u = signedInUser();
+  var name = p.name || (u && u.displayName) || '';
+  if(name) document.getElementById('profileName').textContent = name;
+  var av = document.getElementById('profileAvatar');
+  var photo = p.photo || '';
+  av.classList.toggle('has-photo', !!photo);
+  av.style.backgroundImage = photo ? 'url("' + photo + '")' : '';
+}
+function setEpPhoto(src){
+  epPhotoDraft = src || '';
+  var img = document.getElementById('epPhotoImg');
+  if(epPhotoDraft) img.src = epPhotoDraft; else img.removeAttribute('src');
+  img.hidden = !epPhotoDraft;
+  document.getElementById('epPhotoPh').toggleAttribute('hidden', !!epPhotoDraft);
+}
+function openEditProfile(){
+  var p = readSavedProfile(), u = signedInUser();
+  document.getElementById('epName').value = p.name || (u && u.displayName) || '';
+  document.getElementById('epEmail').value = p.email || (u && u.email) || '';
+  /* The number comes only from OTP sign-in, so it is shown read-only and marked verified. */
+  var phone = (u && u.phoneNumber) || '';
+  document.getElementById('epPhone').value = phone.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2');
+  document.getElementById('epVerified').hidden = !phone;
+  document.getElementById('epError').textContent = '';
+  setEpPhoto(p.photo || '');
+  document.getElementById('editProfileScreen').classList.add('open');
+}
+function closeEditProfile(){ document.getElementById('editProfileScreen').classList.remove('open'); }
+document.addEventListener('basera-close-screens', closeEditProfile);
+document.getElementById('editProfileLink').addEventListener('click', openEditProfile);
+document.querySelector('#profileScreen .user-card').addEventListener('click', openEditProfile);
+document.getElementById('editProfileBack').addEventListener('click', closeEditProfile);
+['epPhotoBtn','epChangePhoto'].forEach(function(id){
+  document.getElementById(id).addEventListener('click', function(){ document.getElementById('epPhotoFile').click(); });
 });
+document.getElementById('epPhotoFile').addEventListener('change', function(e){
+  var file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if(!file) return;
+  var fail = function(){ document.getElementById('epError').textContent = t('ep_err_photo'); };
+  if(!/^image\//.test(file.type)){ fail(); return; }
+  var reader = new FileReader();
+  reader.onerror = fail;
+  reader.onload = function(){
+    var img = new Image();
+    img.onerror = fail;
+    img.onload = function(){
+      /* Crop to a small centred square so the photo fits in device storage. */
+      var size = 320, side = Math.min(img.width, img.height);
+      var c = document.createElement('canvas'); c.width = size; c.height = size;
+      c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+      document.getElementById('epError').textContent = '';
+      setEpPhoto(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+document.getElementById('epSave').addEventListener('click', function(){
+  var name = document.getElementById('epName').value.trim().replace(/\s+/g, ' ');
+  var email = document.getElementById('epEmail').value.trim();
+  var err = document.getElementById('epError');
+  if(!name){ err.textContent = t('ep_err_name'); return; }
+  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent = t('ep_err_email'); return; }
+  try{ localStorage.setItem('basera_profile', JSON.stringify({ name: name, email: email, photo: epPhotoDraft })); }
+  catch(e2){ err.textContent = t('ep_err_save'); return; }
+  err.textContent = '';
+  var u = signedInUser();
+  if(u && u.updateProfile) u.updateProfile({ displayName: name }).catch(function(){});
+  applyProfileToAccount();
+  closeEditProfile();
+  showToast(t('ep_saved'));
+});
+applyProfileToAccount();
 
 /* ---------------- INVOICE & BILLING ---------------- */
 document.getElementById('premiumBanner').addEventListener('click', function(){
