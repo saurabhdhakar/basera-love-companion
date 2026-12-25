@@ -580,6 +580,8 @@ header.top{
 .user-info{flex:1; min-width:0;}
 .user-info b{font-size:17px; display:block; color:#14201A;}
 .user-info span{font-size:11.5px; color:#6B7A72;}
+.user-info .uc-line{display:block; overflow-wrap:anywhere;}
+.user-info .uc-ok{color:#12A53A; font-weight:700;}
 .edit-pencil{font-size:16px; color:#0E6B41;}
 .verify-banner{
   display:flex; align-items:center; gap:12px; background:#E4F6EC; border:1px solid #BFE8D2;
@@ -1265,7 +1267,7 @@ body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env
 
     <div class="user-card">
       <div class="user-avatar" id="profileAvatar"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#fff"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="#fff"/></svg></div>
-      <div class="user-info"><b id="profileName">Basera User</b><span data-i18n="profile_phone_status">+91 XXXXX XXXXX · Not verified</span></div>
+      <div class="user-info"><b id="profileName">Basera User</b><span id="profileContact"></span></div>
       <span class="edit-pencil">✎</span>
     </div>
 
@@ -1390,14 +1392,16 @@ body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env
 
       <div class="ep-field">
         <label class="ep-label" for="epPhone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.600 2.800 9 2.300c.500-.100 1 .200 1.200.700l1.300 3.300c.200.400 0 .900-.300 1.200L9.500 9c1.100 2.400 3 4.300 5.500 5.500l1.500-1.700c.300-.400.800-.500 1.200-.300l3.300 1.300c.500.200.800.700.700 1.200l-.500 2.400c-.200.800-.900 1.400-1.800 1.300C10.500 18 5 12.500 5.300 4.600c0-.900.500-1.600 1.300-1.800Z" fill="currentColor"/></svg><span data-i18n="ep_phone">Mobile Number</span></label>
-        <div class="ep-input"><input id="epPhone" type="tel" readonly aria-readonly="true" data-i18n-ph="ep_phone_ph" placeholder="No mobile number added">
+        <div class="ep-input"><input id="epPhone" type="tel" maxlength="16" autocomplete="tel" inputmode="tel" data-i18n-ph="ep_phone_ph" placeholder="Enter your mobile number">
           <span class="ep-verified" id="epVerified" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.300 3.300 3.300L17 9" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ep_verified">Verified</span></span>
         </div>
       </div>
 
       <div class="ep-field">
         <label class="ep-label" for="epEmail"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="1.500" fill="currentColor"/><path d="m3.500 6.500 8.500 6.500 8.500-6.500M3.500 18l6-5.500M20.500 18l-6-5.500" stroke="#fff" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ep_email">Email Address (Optional)</span></label>
-        <div class="ep-input"><input id="epEmail" type="email" maxlength="254" autocomplete="email" inputmode="email" data-i18n-ph="ep_email_ph" placeholder="Enter your email address"></div>
+        <div class="ep-input"><input id="epEmail" type="email" maxlength="254" autocomplete="email" inputmode="email" data-i18n-ph="ep_email_ph" placeholder="Enter your email address">
+          <span class="ep-verified" id="epEmailVerified" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.300 3.300 3.300L17 9" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ep_verified">Verified</span></span>
+        </div>
       </div>
       <p class="ep-error" id="epError" role="alert"></p>
     </div>
@@ -1753,7 +1757,6 @@ var I18N = {
     post_footnote:"Basera कभी भी लिस्ट करने, ब्राउज़ करने या बात करने के लिए पैसे नहीं लेता। ऐप सिर्फ फीड में दिखने वाले विज्ञापनों से चलता है।",
 
     profile_title:"मेरा खाता", profile_edit:"प्रोफ़ाइल देखें और संपादित करें",
-    profile_phone_status:"+91 XXXXX XXXXX · सत्यापित नहीं",
     verify_missing_t:"अपना वेरिफिकेशन बैज जोड़ें", verify_missing_s:"रूम खोजने वालों का भरोसा जीतें", verify_cta:"वेरिफाई करें ›",
     menu_myads_t:"मेरी पोस्टिंग्स", menu_myads_s:"आपके सभी रूम / फ्लैट, फ्री में लाइव",
     menu_wishlist_t:"इच्छा सूची", menu_wishlist_s:"यहाँ अपने पसंद किए गए आइटम देखें",
@@ -1955,7 +1958,7 @@ var I18N = {
     toast_overflow_soon:"और विकल्प जल्द आ रहे हैं",
     toast_verify_soon:"वेरिफिकेशन फ्लो जल्द आ रहा है — फ्री रहेगा",
     ep_title:"प्रोफ़ाइल संपादित करें", ep_change_photo:"प्रोफ़ाइल फोटो बदलें", ep_name:"पूरा नाम", ep_name_ph:"अपना पूरा नाम लिखें",
-    ep_phone:"मोबाइल नंबर", ep_phone_ph:"कोई मोबाइल नंबर नहीं जोड़ा गया", ep_verified:"सत्यापित",
+    ep_phone:"मोबाइल नंबर", ep_phone_ph:"अपना मोबाइल नंबर लिखें", ep_err_phone:"कृपया सही 10 अंकों का मोबाइल नंबर लिखें।", acc_no_contact:"अपना मोबाइल नंबर या ईमेल जोड़ें", acc_verified:"सत्यापित", acc_not_verified:"सत्यापित नहीं", ep_verified:"सत्यापित",
     ep_email:"ईमेल पता (वैकल्पिक)", ep_email_ph:"अपना ईमेल पता लिखें", ep_save:"बदलाव सेव करें",
     ep_saved:"प्रोफ़ाइल सफलतापूर्वक अपडेट हो गई", ep_err_name:"कृपया अपना पूरा नाम लिखें।", ep_err_email:"कृपया सही ईमेल पता लिखें।",
     ep_err_photo:"यह फोटो इस्तेमाल नहीं हो सकी। कृपया दूसरी फोटो चुनें।", ep_err_save:"प्रोफ़ाइल सेव नहीं हो सकी। कृपया छोटी फोटो चुनें।",
@@ -2000,7 +2003,6 @@ var I18N = {
     post_footnote:"Basera never charges owners or seekers to list, browse or contact. The app is funded entirely by the ads you see in the feed.",
 
     profile_title:"My Account", profile_edit:"View & Edit Profile",
-    profile_phone_status:"+91 XXXXX XXXXX · Not verified",
     verify_missing_t:"Add your verification badge", verify_missing_s:"Build trust with room seekers", verify_cta:"Get Verified ›",
     menu_myads_t:"My Postings", menu_myads_s:"All your rooms/flats, live for free",
     menu_wishlist_t:"Wishlist", menu_wishlist_s:"See your saved items here",
@@ -2202,7 +2204,7 @@ var I18N = {
     toast_overflow_soon:"More options coming soon",
     toast_verify_soon:"Verification flow coming soon — will stay free",
     ep_title:"Edit Profile", ep_change_photo:"Change Profile Photo", ep_name:"Full Name", ep_name_ph:"Enter your full name",
-    ep_phone:"Mobile Number", ep_phone_ph:"No mobile number added", ep_verified:"Verified",
+    ep_phone:"Mobile Number", ep_phone_ph:"Enter your mobile number", ep_err_phone:"Please enter a valid 10-digit mobile number.", acc_no_contact:"Add your mobile number or email", acc_verified:"Verified", acc_not_verified:"Not verified", ep_verified:"Verified",
     ep_email:"Email Address (Optional)", ep_email_ph:"Enter your email address", ep_save:"Save Changes",
     ep_saved:"Profile updated successfully", ep_err_name:"Please enter your full name.", ep_err_email:"Please enter a valid email address.",
     ep_err_photo:"Could not use this photo. Please try another one.", ep_err_save:"Could not save your profile. Please try a smaller photo.",
@@ -4296,18 +4298,66 @@ document.querySelector('.verify-banner').addEventListener('click', function(){
 });
 /* ---------------- EDIT PROFILE ---------------- */
 var epPhotoDraft = '';
-function readSavedProfile(){
-  try{ var p = JSON.parse(localStorage.getItem('basera_profile') || '{}'); return p && typeof p === 'object' ? p : {}; }catch(err){ return {}; }
+function accountIdentity(){
+  /* The app shell publishes who is signed in; the marketplace's own session is only a fallback. */
+  var id = window.baseraAccountIdentity;
+  if(id && id.id) return id;
+  var u = fbAuth && fbAuth.currentUser;
+  if(!u || u.isAnonymous) return null;
+  var google = (u.providerData || []).some(function(x){ return x && x.providerId === 'google.com'; });
+  return { id: u.uid, name: u.displayName || '', email: u.email || '', emailVerified: !!u.email && (!!u.emailVerified || google), phone: u.phoneNumber || '' };
 }
-function signedInUser(){ return (fbAuth && fbAuth.currentUser) || null; }
+function readSavedProfile(){
+  var p;
+  try{ p = JSON.parse(localStorage.getItem('basera_profile') || '{}'); }catch(err){ p = {}; }
+  if(!p || typeof p !== 'object') p = {};
+  /* One profile per account: a profile saved by another account on this device is not reused. */
+  var id = accountIdentity();
+  if(id && p.account && p.account !== id.id) return {};
+  return p;
+}
+/* Both contacts of the one profile. The contact used to sign in is locked; the other can be added. */
+function profileContacts(){
+  var p = readSavedProfile(), id = accountIdentity() || {};
+  return {
+    phone: id.phone ? { value: id.phone, locked: true, verified: true } : { value: p.phone || '', locked: false, verified: false },
+    email: id.email ? { value: id.email, locked: true, verified: !!id.emailVerified } : { value: p.email || '', locked: false, verified: false }
+  };
+}
+function formatPhone(v){ return String(v || '').replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2'); }
+function normalizePhone(v){
+  var d = String(v || '').replace(/\D/g, '');
+  if(d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+  else if(d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
+  return /^[6-9]\d{9}$/.test(d) ? '+91' + d : '';
+}
 function applyProfileToAccount(){
-  var p = readSavedProfile(), u = signedInUser();
-  var name = p.name || (u && u.displayName) || '';
-  if(name) document.getElementById('profileName').textContent = name;
+  var p = readSavedProfile(), id = accountIdentity(), c = profileContacts();
+  var name = p.name || (id && id.name) || '';
+  document.getElementById('profileName').textContent = name || 'Basera User';
   var av = document.getElementById('profileAvatar');
   var photo = p.photo || '';
   av.classList.toggle('has-photo', !!photo);
   av.style.backgroundImage = photo ? 'url("' + photo + '")' : '';
+  var line = document.getElementById('profileContact');
+  var shown = c.phone.value ? formatPhone(c.phone.value) : c.email.value;
+  line.textContent = '';
+  line.className = 'uc-line';
+  if(!shown){ line.textContent = t('acc_no_contact'); return; }
+  var verified = c.phone.verified || c.email.verified;
+  var status = document.createElement('span');
+  status.id = 'profileContactStatus';
+  if(verified) status.className = 'uc-ok';
+  status.textContent = verified ? '\u2713 ' + t('acc_verified') : t('acc_not_verified');
+  line.appendChild(document.createTextNode(shown + ' \u00B7 '));
+  line.appendChild(status);
+}
+function setEpContact(inputId, badgeId, contact, value){
+  var input = document.getElementById(inputId);
+  input.value = value;
+  input.readOnly = contact.locked;
+  if(contact.locked) input.setAttribute('aria-readonly', 'true'); else input.removeAttribute('aria-readonly');
+  document.getElementById(badgeId).hidden = !contact.verified;
 }
 function setEpPhoto(src){
   epPhotoDraft = src || '';
@@ -4317,13 +4367,10 @@ function setEpPhoto(src){
   document.getElementById('epPhotoPh').toggleAttribute('hidden', !!epPhotoDraft);
 }
 function openEditProfile(){
-  var p = readSavedProfile(), u = signedInUser();
-  document.getElementById('epName').value = p.name || (u && u.displayName) || '';
-  document.getElementById('epEmail').value = p.email || (u && u.email) || '';
-  /* The number comes only from OTP sign-in, so it is shown read-only and marked verified. */
-  var phone = (u && u.phoneNumber) || '';
-  document.getElementById('epPhone').value = phone.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2');
-  document.getElementById('epVerified').hidden = !phone;
+  var p = readSavedProfile(), id = accountIdentity(), c = profileContacts();
+  document.getElementById('epName').value = p.name || (id && id.name) || '';
+  setEpContact('epPhone', 'epVerified', c.phone, formatPhone(c.phone.value));
+  setEpContact('epEmail', 'epEmailVerified', c.email, c.email.value);
   document.getElementById('epError').textContent = '';
   setEpPhoto(p.photo || '');
   document.getElementById('editProfileScreen').classList.add('open');
@@ -4360,20 +4407,31 @@ document.getElementById('epPhotoFile').addEventListener('change', function(e){
   reader.readAsDataURL(file);
 });
 document.getElementById('epSave').addEventListener('click', function(){
+  var id = accountIdentity(), c = profileContacts();
   var name = document.getElementById('epName').value.trim().replace(/\s+/g, ' ');
-  var email = document.getElementById('epEmail').value.trim();
   var err = document.getElementById('epError');
   if(!name){ err.textContent = t('ep_err_name'); return; }
+  /* A locked contact is taken from the sign-in, never from the form. */
+  var phone = c.phone.value;
+  if(!c.phone.locked){
+    var typedPhone = document.getElementById('epPhone').value.trim();
+    phone = normalizePhone(typedPhone);
+    if(typedPhone && !phone){ err.textContent = t('ep_err_phone'); return; }
+  }
+  var email = c.phone.locked || !c.email.locked ? document.getElementById('epEmail').value.trim() : c.email.value;
+  if(c.email.locked) email = c.email.value;
   if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent = t('ep_err_email'); return; }
-  try{ localStorage.setItem('basera_profile', JSON.stringify({ name: name, email: email, photo: epPhotoDraft })); }
+  try{ localStorage.setItem('basera_profile', JSON.stringify({ account: id ? id.id : '', name: name, phone: phone, email: email, photo: epPhotoDraft })); }
   catch(e2){ err.textContent = t('ep_err_save'); return; }
   err.textContent = '';
-  var u = signedInUser();
-  if(u && u.updateProfile) u.updateProfile({ displayName: name }).catch(function(){});
+  var u = fbAuth && fbAuth.currentUser;
+  if(u && !u.isAnonymous && u.updateProfile) u.updateProfile({ displayName: name }).catch(function(){});
   applyProfileToAccount();
   closeEditProfile();
   showToast(t('ep_saved'));
 });
+document.addEventListener('basera-account', applyProfileToAccount);
+document.addEventListener('basera-language', applyProfileToAccount);
 applyProfileToAccount();
 
 /* ---------------- INVOICE & BILLING ---------------- */
