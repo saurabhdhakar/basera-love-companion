@@ -4418,8 +4418,7 @@ document.getElementById('epSave').addEventListener('click', function(){
     phone = normalizePhone(typedPhone);
     if(typedPhone && !phone){ err.textContent = t('ep_err_phone'); return; }
   }
-  var email = c.phone.locked || !c.email.locked ? document.getElementById('epEmail').value.trim() : c.email.value;
-  if(c.email.locked) email = c.email.value;
+  var email = c.email.locked ? c.email.value : document.getElementById('epEmail').value.trim();
   if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent = t('ep_err_email'); return; }
   try{ localStorage.setItem('basera_profile', JSON.stringify({ account: id ? id.id : '', name: name, phone: phone, email: email, photo: epPhotoDraft })); }
   catch(e2){ err.textContent = t('ep_err_save'); return; }
