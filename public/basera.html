@@ -1057,6 +1057,7 @@ body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env
 <link rel="stylesheet" href="/photo-step.css">
 <link rel="stylesheet" href="/my-ads.css">
 <link rel="stylesheet" href="/edit-profile.css">
+<link rel="stylesheet" href="/get-verified.css">
 </head>
 <body>
 
@@ -1267,14 +1268,14 @@ body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env
 
     <div class="user-card">
       <div class="user-avatar" id="profileAvatar"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#fff"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="#fff"/></svg></div>
-      <div class="user-info"><b id="profileName">Basera User</b><span id="profileContact"></span></div>
+      <div class="user-info"><div class="uc-namerow"><b id="profileName">Basera User</b><span class="uc-badge" id="profileVerifiedBadge" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.500 4.500 5.500v5.200c0 4.600 3.200 8.900 7.500 10.300 4.300-1.400 7.500-5.700 7.500-10.300V5.500L12 2.500Z" fill="currentColor"/><path d="m8.500 12 2.400 2.400 4.600-4.800" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="profileVerifiedBadgeText">Verified User</span></span></div><span id="profileContact"></span></div>
       <span class="edit-pencil">✎</span>
     </div>
 
-    <div class="verify-banner">
+    <div class="verify-banner" id="verifyRow" role="button" tabindex="0">
       <span class="vb-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 4.5 5.5v5.2c0 4.6 3.2 8.9 7.5 10.3 4.3-1.4 7.5-5.7 7.5-10.3V5.5L12 2.5Z" stroke="#0B5D3B" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4" stroke="#0B5D3B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <div class="vb-text"><b data-i18n="verify_missing_t">Add your verification badge</b><span data-i18n="verify_missing_s">Build trust with room seekers</span></div>
-      <span class="vb-cta" data-i18n="verify_cta">Get Verified ›</span>
+      <div class="vb-text"><b id="verifyRowTitle">Add your verification badge</b><span id="verifyRowSub">Build trust with room seekers</span></div>
+      <span class="vb-cta" id="verifyRowStatus">Get Verified ›</span>
     </div>
 
     <div class="premium-banner" id="premiumBanner">
@@ -1407,6 +1408,64 @@ body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env
     </div>
   </div>
   <div class="ep-foot"><button type="button" class="ep-save" id="epSave" data-i18n="ep_save">Save Changes</button></div>
+</div>
+
+<!-- GET VERIFIED SCREEN -->
+<div class="app-screen" id="getVerifiedScreen">
+  <div class="gv-head">
+    <button type="button" class="gv-back" id="gvBack" aria-label="Back"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H4.500M10.500 5.500 4 12l6.500 6.500" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h2 data-i18n="gv_title">Get Verified</h2>
+    <span class="gv-optional" data-i18n="gv_optional">Optional</span>
+  </div>
+  <div class="gv-scroll">
+    <div id="gvFormView">
+      <div class="gv-card">
+        <div class="gv-hero"><span class="gv-shield"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.500 4.500 5.500v5.200c0 4.600 3.200 8.900 7.500 10.300 4.300-1.400 7.500-5.700 7.500-10.300V5.500L12 2.500Z" fill="currentColor"/><path d="m8.500 12 2.400 2.400 4.600-4.800" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 data-i18n="gv_heading">Become a Verified User</h3></div>
+        <ul class="gv-points">
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.500 12.300 3 3L16.500 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="gv_point1">Get a Verified Badge on your profile &amp; room listings</span></li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.500 12.300 3 3L16.500 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="gv_point2">Build 3x higher trust with owners &amp; tenants</span></li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.500 12.300 3 3L16.500 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="gv_point3">Your ID is kept 100% private and never shown publicly</span></li>
+        </ul>
+      </div>
+      <div class="gv-card" style="margin-top:12px">
+        <p class="gv-label" id="gvDocLabel" data-i18n="gv_doc_label">Choose one document</p>
+        <div class="gv-docs" id="gvDocs" role="radiogroup" aria-labelledby="gvDocLabel">
+          <button type="button" class="gv-doc" role="radio" aria-checked="false" data-doc="aadhaar" data-i18n="gv_doc_aadhaar">Aadhaar / Voter ID</button>
+          <button type="button" class="gv-doc" role="radio" aria-checked="false" data-doc="license" data-i18n="gv_doc_license">Driving License</button>
+          <button type="button" class="gv-doc" role="radio" aria-checked="false" data-doc="work" data-i18n="gv_doc_work">College / Office ID</button>
+        </div>
+        <p class="gv-label" data-i18n="gv_id_label">ID photo</p>
+        <button type="button" class="gv-upload" id="gvIdBtn">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500" stroke="currentColor" stroke-width="1.800"/><circle cx="8.500" cy="11" r="2" stroke="currentColor" stroke-width="1.800"/><path d="M13.500 10h4.500M13.500 14h4.500M5.500 16c.600-1.500 1.700-2.200 3-2.200s2.400.700 3 2.200" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg>
+          <b data-i18n="gv_id_upload">Upload ID Photo</b><span data-i18n="gv_id_hint">Take a photo or choose from gallery</span>
+          <img id="gvIdImg" alt="" hidden><span class="gv-change" id="gvIdChange" data-i18n="gv_change" hidden>Change</span>
+        </button>
+        <input type="file" id="gvIdFile" accept="image/*" hidden>
+        <p class="gv-label"><span data-i18n="gv_selfie_label">Quick Selfie</span><small data-i18n="gv_optional_small">(Optional)</small></p>
+        <button type="button" class="gv-upload small" id="gvSelfieBtn">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.500A1.500 1.500 0 0 1 5.500 7h2l1.200-2h6.600l1.200 2h2A1.500 1.500 0 0 1 20 8.500v9a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 17.500v-9Z" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.200" stroke="currentColor" stroke-width="1.800"/></svg>
+          <b data-i18n="gv_selfie_upload">Add a Quick Selfie</b><span data-i18n="gv_selfie_hint">Helps confirm the profile is really you</span>
+          <img id="gvSelfieImg" alt="" hidden><span class="gv-change" id="gvSelfieChange" data-i18n="gv_change" hidden>Change</span>
+        </button>
+        <input type="file" id="gvSelfieFile" accept="image/*" hidden>
+        <p class="gv-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2.200" fill="currentColor"/><path d="M8 10.500V7.800a4 4 0 0 1 8 0v2.700" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="gv_privacy">Used only for one-time account verification. Strictly confidential.</span></p>
+        <p class="gv-error" id="gvError" role="alert"></p>
+      </div>
+    </div>
+    <div class="gv-card gv-state" id="gvReviewView" hidden>
+      <div class="gv-state-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5.200l3.200 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3 data-i18n="gv_review_title">Verification Under Review</h3>
+      <p data-i18n="gv_review_text">Thanks! We have your request and will update your status here once it is checked.</p>
+      <p class="gv-doc-used" id="gvDocUsed"></p>
+      <div class="gv-demo"><small data-i18n="gv_demo_tag">Demo only</small><button type="button" class="gv-simulate" id="gvSimulate" data-i18n="gv_simulate">Simulate Approval</button></div>
+    </div>
+    <div class="gv-card gv-state ok" id="gvApprovedView" hidden>
+      <div class="gv-state-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.500 4.500 5.500v5.200c0 4.600 3.200 8.900 7.500 10.300 4.300-1.400 7.500-5.700 7.500-10.300V5.500L12 2.500Z" fill="currentColor"/><path d="m8.500 12 2.400 2.400 4.600-4.800" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3 data-i18n="gv_ok_title">You are a Verified User</h3>
+      <p data-i18n="gv_ok_text">Your Verified badge now shows next to your name on your Account.</p>
+    </div>
+  </div>
+  <div class="gv-foot" id="gvFoot"><button type="button" class="gv-submit" id="gvSubmit" data-i18n="gv_submit">Submit for Verification</button></div>
 </div>
 
 <!-- SETTINGS SCREEN -->
@@ -1958,6 +2017,12 @@ var I18N = {
     toast_overflow_soon:"और विकल्प जल्द आ रहे हैं",
     toast_verify_soon:"वेरिफिकेशन फ्लो जल्द आ रहा है — फ्री रहेगा",
     ep_title:"प्रोफ़ाइल संपादित करें", ep_change_photo:"प्रोफ़ाइल फोटो बदलें", ep_name:"पूरा नाम", ep_name_ph:"अपना पूरा नाम लिखें",
+    gv_title:"वेरिफाई करें", gv_optional:"वैकल्पिक", gv_heading:"वेरिफाइड यूज़र बनें", gv_point1:"अपनी प्रोफ़ाइल और रूम लिस्टिंग पर वेरिफाइड बैज पाएं", gv_point2:"मालिकों और किरायेदारों का 3 गुना ज़्यादा भरोसा पाएं", gv_point3:"आपकी ID 100% निजी रहती है और कभी सार्वजनिक नहीं दिखाई जाती",
+    gv_doc_label:"कोई एक दस्तावेज़ चुनें", gv_doc_aadhaar:"आधार / वोटर ID", gv_doc_license:"ड्राइविंग लाइसेंस", gv_doc_work:"कॉलेज / ऑफिस ID", gv_id_label:"ID की फोटो", gv_id_upload:"ID की फोटो अपलोड करें", gv_id_hint:"फोटो लें या गैलरी से चुनें", gv_change:"बदलें",
+    gv_selfie_label:"क्विक सेल्फी", gv_optional_small:"(वैकल्पिक)", gv_selfie_upload:"क्विक सेल्फी जोड़ें", gv_selfie_hint:"इससे पक्का होता है कि प्रोफ़ाइल आपकी ही है", gv_privacy:"केवल एक बार के अकाउंट वेरिफिकेशन के लिए। पूरी तरह गोपनीय।", gv_submit:"वेरिफिकेशन के लिए भेजें",
+    gv_err_doc:"कृपया दस्तावेज़ का प्रकार चुनें।", gv_err_id:"कृपया अपनी ID की फोटो अपलोड करें।", gv_err_photo:"यह फ़ाइल फोटो नहीं है। कृपया कोई इमेज चुनें।", gv_err_save:"आपका अनुरोध इस डिवाइस पर सेव नहीं हो सका।",
+    gv_review_title:"वेरिफिकेशन समीक्षा में है", gv_review_text:"धन्यवाद! आपका अनुरोध मिल गया है, जांच होते ही स्थिति यहां अपडेट होगी।", gv_doc_used:"दस्तावेज़: ", gv_demo_tag:"केवल डेमो", gv_simulate:"अप्रूवल सिम्युलेट करें",
+    gv_ok_title:"आप वेरिफाइड यूज़र हैं", gv_ok_text:"आपका वेरिफाइड बैज अब अकाउंट पर आपके नाम के साथ दिखता है।", gv_badge:"वेरिफाइड यूज़र", gv_row_verified:"वेरिफाइड \u2713", gv_row_review:"समीक्षा में", gv_row_ok_t:"आप वेरिफाइड यूज़र हैं", gv_row_ok_s:"आपका बैज आपकी प्रोफ़ाइल पर दिखता है", gv_row_review_t:"वेरिफिकेशन समीक्षा में है", gv_row_review_s:"हम जल्द आपकी स्थिति अपडेट करेंगे", gv_submitted:"वेरिफिकेशन के लिए भेज दिया गया", gv_approved:"अब आप वेरिफाइड यूज़र हैं",
     ep_phone:"मोबाइल नंबर", ep_phone_ph:"अपना मोबाइल नंबर लिखें", ep_err_phone:"कृपया सही 10 अंकों का मोबाइल नंबर लिखें।", acc_no_contact:"अपना मोबाइल नंबर या ईमेल जोड़ें", acc_verified:"सत्यापित", acc_not_verified:"सत्यापित नहीं", ep_verified:"सत्यापित",
     ep_email:"ईमेल पता (वैकल्पिक)", ep_email_ph:"अपना ईमेल पता लिखें", ep_save:"बदलाव सेव करें",
     ep_saved:"प्रोफ़ाइल सफलतापूर्वक अपडेट हो गई", ep_err_name:"कृपया अपना पूरा नाम लिखें।", ep_err_email:"कृपया सही ईमेल पता लिखें।",
@@ -2204,6 +2269,12 @@ var I18N = {
     toast_overflow_soon:"More options coming soon",
     toast_verify_soon:"Verification flow coming soon — will stay free",
     ep_title:"Edit Profile", ep_change_photo:"Change Profile Photo", ep_name:"Full Name", ep_name_ph:"Enter your full name",
+    gv_title:"Get Verified", gv_optional:"Optional", gv_heading:"Become a Verified User", gv_point1:"Get a Verified Badge on your profile & room listings", gv_point2:"Build 3x higher trust with owners & tenants", gv_point3:"Your ID is kept 100% private and never shown publicly",
+    gv_doc_label:"Choose one document", gv_doc_aadhaar:"Aadhaar / Voter ID", gv_doc_license:"Driving License", gv_doc_work:"College / Office ID", gv_id_label:"ID photo", gv_id_upload:"Upload ID Photo", gv_id_hint:"Take a photo or choose from gallery", gv_change:"Change",
+    gv_selfie_label:"Quick Selfie", gv_optional_small:"(Optional)", gv_selfie_upload:"Add a Quick Selfie", gv_selfie_hint:"Helps confirm the profile is really you", gv_privacy:"Used only for one-time account verification. Strictly confidential.", gv_submit:"Submit for Verification",
+    gv_err_doc:"Please choose a document type.", gv_err_id:"Please upload a photo of your ID.", gv_err_photo:"That file is not a photo. Please choose an image.", gv_err_save:"Could not save your request on this device.",
+    gv_review_title:"Verification Under Review", gv_review_text:"Thanks! We have your request and will update your status here once it is checked.", gv_doc_used:"Document: ", gv_demo_tag:"Demo only", gv_simulate:"Simulate Approval",
+    gv_ok_title:"You are a Verified User", gv_ok_text:"Your Verified badge now shows next to your name on your Account.", gv_badge:"Verified User", gv_row_verified:"Verified \u2713", gv_row_review:"Under Review", gv_row_ok_t:"You are a Verified User", gv_row_ok_s:"Your badge is shown on your profile", gv_row_review_t:"Verification under review", gv_row_review_s:"We will update your status soon", gv_submitted:"Submitted for verification", gv_approved:"You are now a Verified User",
     ep_phone:"Mobile Number", ep_phone_ph:"Enter your mobile number", ep_err_phone:"Please enter a valid 10-digit mobile number.", acc_no_contact:"Add your mobile number or email", acc_verified:"Verified", acc_not_verified:"Not verified", ep_verified:"Verified",
     ep_email:"Email Address (Optional)", ep_email_ph:"Enter your email address", ep_save:"Save Changes",
     ep_saved:"Profile updated successfully", ep_err_name:"Please enter your full name.", ep_err_email:"Please enter a valid email address.",
@@ -4293,9 +4364,6 @@ document.getElementById('savePasswordBtn').addEventListener('click', function(){
   });
 });
 
-document.querySelector('.verify-banner').addEventListener('click', function(){
-  showToast(t('toast_verify_soon'));
-});
 /* ---------------- EDIT PROFILE ---------------- */
 var epPhotoDraft = '';
 function accountIdentity(){
@@ -4432,6 +4500,114 @@ document.getElementById('epSave').addEventListener('click', function(){
 document.addEventListener('basera-account', applyProfileToAccount);
 document.addEventListener('basera-language', applyProfileToAccount);
 applyProfileToAccount();
+
+/* ---------------- GET VERIFIED (optional, demo review flow) ---------------- */
+/* Only the status and document type are kept on the device; the chosen photos stay in memory and are never stored or sent. */
+var gvDoc = '', gvFiles = { id: null, selfie: null };
+function readVerification(){
+  var v;
+  try{ v = JSON.parse(localStorage.getItem('basera_verification') || '{}'); }catch(err){ v = {}; }
+  if(!v || typeof v !== 'object') v = {};
+  var id = accountIdentity();
+  if(id && v.account && v.account !== id.id) return {};
+  return v;
+}
+function verificationStatus(){
+  var st = readVerification().status;
+  return st === 'approved' || st === 'review' ? st : 'none';
+}
+function saveVerification(status, doc){
+  var id = accountIdentity();
+  localStorage.setItem('basera_verification', JSON.stringify({ account: id ? id.id : '', status: status, doc: doc }));
+}
+function applyVerification(){
+  var st = verificationStatus(), doc = readVerification().doc || '';
+  document.getElementById('profileVerifiedBadge').hidden = st !== 'approved';
+  document.getElementById('profileVerifiedBadgeText').textContent = t('gv_badge');
+  var status = document.getElementById('verifyRowStatus');
+  status.textContent = st === 'approved' ? t('gv_row_verified') : st === 'review' ? t('gv_row_review') : t('verify_cta');
+  status.classList.toggle('is-review', st === 'review');
+  document.getElementById('verifyRowTitle').textContent = st === 'approved' ? t('gv_row_ok_t') : st === 'review' ? t('gv_row_review_t') : t('verify_missing_t');
+  document.getElementById('verifyRowSub').textContent = st === 'approved' ? t('gv_row_ok_s') : st === 'review' ? t('gv_row_review_s') : t('verify_missing_s');
+  document.getElementById('gvFormView').hidden = st !== 'none';
+  document.getElementById('gvFoot').hidden = st !== 'none';
+  document.getElementById('gvReviewView').hidden = st !== 'review';
+  document.getElementById('gvApprovedView').hidden = st !== 'approved';
+  var used = document.getElementById('gvDocUsed');
+  used.textContent = doc ? t('gv_doc_used') + t('gv_doc_' + doc) : '';
+  used.hidden = !doc;
+}
+function setGvDoc(doc){
+  gvDoc = doc;
+  document.querySelectorAll('#gvDocs .gv-doc').forEach(function(b){
+    b.setAttribute('aria-checked', b.getAttribute('data-doc') === doc ? 'true' : 'false');
+  });
+}
+function setGvFile(kind, file){
+  var cap = kind === 'id' ? 'Id' : 'Selfie';
+  var btn = document.getElementById('gv' + cap + 'Btn'), img = document.getElementById('gv' + cap + 'Img');
+  gvFiles[kind] = file || null;
+  btn.classList.toggle('has-file', !!file);
+  document.getElementById('gv' + cap + 'Change').hidden = !file;
+  img.hidden = !file;
+  if(!file){ img.removeAttribute('src'); return; }
+  var reader = new FileReader();
+  reader.onload = function(){ if(gvFiles[kind] === file) img.src = reader.result; };
+  reader.readAsDataURL(file);
+}
+function openGetVerified(){
+  if(verificationStatus() === 'none'){
+    setGvDoc(''); setGvFile('id', null); setGvFile('selfie', null);
+    document.getElementById('gvError').textContent = '';
+  }
+  applyVerification();
+  document.getElementById('getVerifiedScreen').classList.add('open');
+}
+function closeGetVerified(){ document.getElementById('getVerifiedScreen').classList.remove('open'); }
+document.addEventListener('basera-close-screens', closeGetVerified);
+document.getElementById('verifyRow').addEventListener('click', openGetVerified);
+document.getElementById('verifyRow').addEventListener('keydown', function(e){
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openGetVerified(); }
+});
+document.getElementById('gvBack').addEventListener('click', closeGetVerified);
+document.getElementById('gvDocs').addEventListener('click', function(e){
+  var b = e.target.closest('.gv-doc'); if(!b) return;
+  setGvDoc(b.getAttribute('data-doc'));
+  document.getElementById('gvError').textContent = '';
+});
+[['id','gvIdBtn','gvIdFile'],['selfie','gvSelfieBtn','gvSelfieFile']].forEach(function(row){
+  var input = document.getElementById(row[2]);
+  document.getElementById(row[1]).addEventListener('click', function(){ input.click(); });
+  input.addEventListener('change', function(){
+    var file = input.files && input.files[0];
+    input.value = '';
+    if(!file) return;
+    var err = document.getElementById('gvError');
+    if(!/^image\//.test(file.type)){ err.textContent = t('gv_err_photo'); return; }
+    err.textContent = '';
+    setGvFile(row[0], file);
+  });
+});
+document.getElementById('gvSubmit').addEventListener('click', function(){
+  var err = document.getElementById('gvError');
+  if(!gvDoc){ err.textContent = t('gv_err_doc'); return; }
+  if(!gvFiles.id){ err.textContent = t('gv_err_id'); return; }
+  try{ saveVerification('review', gvDoc); }catch(e2){ err.textContent = t('gv_err_save'); return; }
+  setGvFile('id', null); setGvFile('selfie', null);
+  applyVerification();
+  document.querySelector('#getVerifiedScreen .gv-scroll').scrollTop = 0;
+  showToast(t('gv_submitted'));
+});
+/* Demo only: stands in for a real reviewer until verification is checked on a server. */
+document.getElementById('gvSimulate').addEventListener('click', function(){
+  if(verificationStatus() !== 'review') return;
+  try{ saveVerification('approved', readVerification().doc || ''); }catch(e2){ return; }
+  applyVerification();
+  showToast(t('gv_approved'));
+});
+document.addEventListener('basera-account', applyVerification);
+document.addEventListener('basera-language', applyVerification);
+applyVerification();
 
 /* ---------------- INVOICE & BILLING ---------------- */
 document.getElementById('premiumBanner').addEventListener('click', function(){
