@@ -1419,7 +1419,6 @@ body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env
   </div>
   <div class="gv-scroll">
     <div id="gvFormView">
-      <p class="gv-prototype-note" data-i18n="gv_prototype">Demo flow: photos stay on this device and are not sent for review. Please use a sample image, not a real ID.</p>
       <div class="gv-card">
         <div class="gv-hero"><span class="gv-shield"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.500 4.500 5.500v5.200c0 4.600 3.200 8.900 7.500 10.300 4.300-1.400 7.500-5.700 7.500-10.300V5.500L12 2.500Z" fill="currentColor"/><path d="m8.500 12 2.400 2.400 4.600-4.800" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 data-i18n="gv_heading">Become a Verified User</h3></div>
         <ul class="gv-points">
@@ -1431,24 +1430,24 @@ body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env
       <div class="gv-card" style="margin-top:12px">
         <p class="gv-label" id="gvDocLabel" data-i18n="gv_doc_label">Choose one document</p>
         <div class="gv-docs" id="gvDocs" role="radiogroup" aria-labelledby="gvDocLabel">
-          <button type="button" class="gv-doc" role="radio" aria-checked="false" data-doc="aadhaar" data-i18n="gv_doc_aadhaar">Aadhaar / Voter ID</button>
+          <button type="button" class="gv-doc" role="radio" aria-checked="false" data-doc="college" data-i18n="gv_doc_college">College / Student ID</button>
+          <button type="button" class="gv-doc" role="radio" aria-checked="false" data-doc="office" data-i18n="gv_doc_office">Office / Employee ID</button>
+          <button type="button" class="gv-doc" role="radio" aria-checked="false" data-doc="voter" data-i18n="gv_doc_voter">Voter ID</button>
           <button type="button" class="gv-doc" role="radio" aria-checked="false" data-doc="license" data-i18n="gv_doc_license">Driving License</button>
-          <button type="button" class="gv-doc" role="radio" aria-checked="false" data-doc="work" data-i18n="gv_doc_work">College / Office ID</button>
         </div>
-        <p class="gv-label" data-i18n="gv_id_label">ID photo</p>
-        <button type="button" class="gv-upload" id="gvIdBtn">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500" stroke="currentColor" stroke-width="1.800"/><circle cx="8.500" cy="11" r="2" stroke="currentColor" stroke-width="1.800"/><path d="M13.500 10h4.500M13.500 14h4.500M5.500 16c.600-1.500 1.700-2.200 3-2.200s2.400.700 3 2.200" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg>
-          <b data-i18n="gv_id_upload">Upload ID Photo</b><span data-i18n="gv_id_hint">Take a photo or choose from gallery</span>
-          <img id="gvIdImg" alt="" hidden><span class="gv-change" id="gvIdChange" data-i18n="gv_change" hidden>Change</span>
-        </button>
-        <input type="file" id="gvIdFile" accept="image/*" hidden>
-        <p class="gv-label"><span data-i18n="gv_selfie_label">Quick Selfie</span><small data-i18n="gv_optional_small">(Optional)</small></p>
-        <button type="button" class="gv-upload small" id="gvSelfieBtn">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.500A1.500 1.500 0 0 1 5.500 7h2l1.200-2h6.600l1.200 2h2A1.500 1.500 0 0 1 20 8.500v9a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 17.500v-9Z" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.200" stroke="currentColor" stroke-width="1.800"/></svg>
-          <b data-i18n="gv_selfie_upload">Add a Quick Selfie</b><span data-i18n="gv_selfie_hint">Helps confirm the profile is really you</span>
-          <img id="gvSelfieImg" alt="" hidden><span class="gv-change" id="gvSelfieChange" data-i18n="gv_change" hidden>Change</span>
-        </button>
-        <input type="file" id="gvSelfieFile" accept="image/*" hidden>
+        <div class="gv-upload-shell">
+          <button type="button" class="gv-upload" id="gvIdBtn" aria-label="Upload ID Photo">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500" stroke="currentColor" stroke-width="1.800"/><circle cx="8.500" cy="11" r="2" stroke="currentColor" stroke-width="1.800"/><path d="M13.500 10h4.500M13.500 14h4.500M5.500 16c.600-1.500 1.700-2.200 3-2.200s2.400.700 3 2.200" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg>
+            <b data-i18n="gv_id_upload">Upload ID Photo</b><span data-i18n="gv_id_hint">Take a photo or choose from gallery</span>
+            <img id="gvIdImg" alt="Selected ID photo" hidden>
+          </button>
+          <button type="button" class="gv-change" id="gvIdChange" data-i18n="gv_change" hidden>Remove / Change</button>
+          <div class="gv-photo-actions" id="gvIdActions" role="group" aria-label="Remove / Change" hidden>
+            <button type="button" id="gvIdReplace" data-i18n="gv_replace">Change photo</button>
+            <button type="button" id="gvIdRemove" data-i18n="gv_remove">Remove photo</button>
+          </div>
+        </div>
+        <input type="file" id="gvIdFile" accept="image/*" aria-label="Upload ID Photo" hidden>
         <p class="gv-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2.200" fill="currentColor"/><path d="M8 10.500V7.800a4 4 0 0 1 8 0v2.700" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="gv_privacy">Used only for one-time account verification. Strictly confidential.</span></p>
         <p class="gv-error" id="gvError" role="alert"></p>
       </div>
@@ -2018,10 +2017,9 @@ var I18N = {
     toast_overflow_soon:"और विकल्प जल्द आ रहे हैं",
     toast_verify_soon:"वेरिफिकेशन फ्लो जल्द आ रहा है — फ्री रहेगा",
     ep_title:"प्रोफ़ाइल संपादित करें", ep_change_photo:"प्रोफ़ाइल फोटो बदलें", ep_name:"पूरा नाम", ep_name_ph:"अपना पूरा नाम लिखें",
-    gv_prototype:"डेमो फ्लो: फोटो केवल इस डिवाइस पर रहती हैं और समीक्षा के लिए नहीं भेजी जातीं। असली ID की जगह नमूना फोटो इस्तेमाल करें।",
     gv_title:"वेरिफाई करें", gv_optional:"वैकल्पिक", gv_heading:"वेरिफाइड यूज़र बनें", gv_point1:"अपनी प्रोफ़ाइल और रूम लिस्टिंग पर वेरिफाइड बैज पाएं", gv_point2:"मालिकों और किरायेदारों का 3 गुना ज़्यादा भरोसा पाएं", gv_point3:"आपकी ID 100% निजी रहती है और कभी सार्वजनिक नहीं दिखाई जाती",
-    gv_doc_label:"कोई एक दस्तावेज़ चुनें", gv_doc_aadhaar:"आधार / वोटर ID", gv_doc_license:"ड्राइविंग लाइसेंस", gv_doc_work:"कॉलेज / ऑफिस ID", gv_id_label:"ID की फोटो", gv_id_upload:"ID की फोटो अपलोड करें", gv_id_hint:"फोटो लें या गैलरी से चुनें", gv_change:"बदलें",
-    gv_selfie_label:"क्विक सेल्फी", gv_optional_small:"(वैकल्पिक)", gv_selfie_upload:"क्विक सेल्फी जोड़ें", gv_selfie_hint:"इससे पक्का होता है कि प्रोफ़ाइल आपकी ही है", gv_privacy:"केवल एक बार के अकाउंट वेरिफिकेशन के लिए। पूरी तरह गोपनीय।", gv_submit:"वेरिफिकेशन के लिए भेजें",
+    gv_doc_label:"कोई एक दस्तावेज़ चुनें", gv_doc_college:"कॉलेज / स्टूडेंट ID", gv_doc_office:"ऑफिस / एम्प्लॉई ID", gv_doc_voter:"वोटर ID", gv_doc_license:"ड्राइविंग लाइसेंस", gv_id_upload:"ID की फोटो अपलोड करें", gv_id_hint:"फोटो लें या गैलरी से चुनें", gv_change:"हटाएं / बदलें", gv_replace:"फोटो बदलें", gv_remove:"फोटो हटाएं",
+    gv_privacy:"केवल एक बार के अकाउंट वेरिफिकेशन के लिए। पूरी तरह गोपनीय।", gv_submit:"वेरिफिकेशन के लिए भेजें",
     gv_err_doc:"कृपया दस्तावेज़ का प्रकार चुनें।", gv_err_id:"कृपया अपनी ID की फोटो अपलोड करें।", gv_err_photo:"यह फ़ाइल फोटो नहीं है। कृपया कोई इमेज चुनें।", gv_err_save:"आपका अनुरोध इस डिवाइस पर सेव नहीं हो सका।",
     gv_review_title:"वेरिफिकेशन समीक्षा में है", gv_review_text:"धन्यवाद! आपका अनुरोध मिल गया है, जांच होते ही स्थिति यहां अपडेट होगी।", gv_doc_used:"दस्तावेज़: ", gv_demo_tag:"केवल डेमो", gv_simulate:"अप्रूवल सिम्युलेट करें",
     gv_ok_title:"आप वेरिफाइड यूज़र हैं", gv_ok_text:"आपका वेरिफाइड बैज अब अकाउंट पर आपके नाम के साथ दिखता है।", gv_badge:"वेरिफाइड यूज़र", gv_row_verified:"वेरिफाइड \u2713", gv_row_review:"समीक्षा में", gv_row_ok_t:"आप वेरिफाइड यूज़र हैं", gv_row_ok_s:"आपका बैज आपकी प्रोफ़ाइल पर दिखता है", gv_row_review_t:"वेरिफिकेशन समीक्षा में है", gv_row_review_s:"हम जल्द आपकी स्थिति अपडेट करेंगे", gv_submitted:"वेरिफिकेशन के लिए भेज दिया गया", gv_approved:"अब आप वेरिफाइड यूज़र हैं",
@@ -2271,10 +2269,9 @@ var I18N = {
     toast_overflow_soon:"More options coming soon",
     toast_verify_soon:"Verification flow coming soon — will stay free",
     ep_title:"Edit Profile", ep_change_photo:"Change Profile Photo", ep_name:"Full Name", ep_name_ph:"Enter your full name",
-    gv_prototype:"Demo flow: photos stay on this device and are not sent for review. Please use a sample image, not a real ID.",
     gv_title:"Get Verified", gv_optional:"Optional", gv_heading:"Become a Verified User", gv_point1:"Get a Verified Badge on your profile & room listings", gv_point2:"Build 3x higher trust with owners & tenants", gv_point3:"Your ID is kept 100% private and never shown publicly",
-    gv_doc_label:"Choose one document", gv_doc_aadhaar:"Aadhaar / Voter ID", gv_doc_license:"Driving License", gv_doc_work:"College / Office ID", gv_id_label:"ID photo", gv_id_upload:"Upload ID Photo", gv_id_hint:"Take a photo or choose from gallery", gv_change:"Change",
-    gv_selfie_label:"Quick Selfie", gv_optional_small:"(Optional)", gv_selfie_upload:"Add a Quick Selfie", gv_selfie_hint:"Helps confirm the profile is really you", gv_privacy:"Used only for one-time account verification. Strictly confidential.", gv_submit:"Submit for Verification",
+    gv_doc_label:"Choose one document", gv_doc_college:"College / Student ID", gv_doc_office:"Office / Employee ID", gv_doc_voter:"Voter ID", gv_doc_license:"Driving License", gv_id_upload:"Upload ID Photo", gv_id_hint:"Take a photo or choose from gallery", gv_change:"Remove / Change", gv_replace:"Change photo", gv_remove:"Remove photo",
+    gv_privacy:"Used only for one-time account verification. Strictly confidential.", gv_submit:"Submit for Verification",
     gv_err_doc:"Please choose a document type.", gv_err_id:"Please upload a photo of your ID.", gv_err_photo:"That file is not a photo. Please choose an image.", gv_err_save:"Could not save your request on this device.",
     gv_review_title:"Verification Under Review", gv_review_text:"Thanks! We have your request and will update your status here once it is checked.", gv_doc_used:"Document: ", gv_demo_tag:"Demo only", gv_simulate:"Simulate Approval",
     gv_ok_title:"You are a Verified User", gv_ok_text:"Your Verified badge now shows next to your name on your Account.", gv_badge:"Verified User", gv_row_verified:"Verified \u2713", gv_row_review:"Under Review", gv_row_ok_t:"You are a Verified User", gv_row_ok_s:"Your badge is shown on your profile", gv_row_review_t:"Verification under review", gv_row_review_s:"We will update your status soon", gv_submitted:"Submitted for verification", gv_approved:"You are now a Verified User",
@@ -4506,7 +4503,7 @@ applyProfileToAccount();
 
 /* ---------------- GET VERIFIED (optional, demo review flow) ---------------- */
 /* Only the status and document type are kept on the device; the chosen photos stay in memory and are never stored or sent. */
-var gvDoc = '', gvFiles = { id: null, selfie: null };
+var gvDoc = '', gvIdPhoto = null;
 function readVerification(){
   var v;
   try{ v = JSON.parse(localStorage.getItem('basera_verification') || '{}'); }catch(err){ v = {}; }
@@ -4525,6 +4522,7 @@ function saveVerification(status, doc){
 }
 function applyVerification(){
   var st = verificationStatus(), doc = readVerification().doc || '';
+  if(['college', 'office', 'voter', 'license'].indexOf(doc) < 0) doc = '';
   document.getElementById('profileVerifiedBadge').hidden = st !== 'approved';
   document.getElementById('profileVerifiedBadgeText').textContent = t('gv_badge');
   var status = document.getElementById('verifyRowStatus');
@@ -4546,21 +4544,21 @@ function setGvDoc(doc){
     b.setAttribute('aria-checked', b.getAttribute('data-doc') === doc ? 'true' : 'false');
   });
 }
-function setGvFile(kind, file){
-  var cap = kind === 'id' ? 'Id' : 'Selfie';
-  var btn = document.getElementById('gv' + cap + 'Btn'), img = document.getElementById('gv' + cap + 'Img');
-  gvFiles[kind] = file || null;
+function setGvFile(file){
+  var btn = document.getElementById('gvIdBtn'), img = document.getElementById('gvIdImg');
+  gvIdPhoto = file || null;
   btn.classList.toggle('has-file', !!file);
-  document.getElementById('gv' + cap + 'Change').hidden = !file;
+  document.getElementById('gvIdChange').hidden = !file;
+  document.getElementById('gvIdActions').hidden = true;
   img.hidden = !file;
   if(!file){ img.removeAttribute('src'); return; }
   var reader = new FileReader();
-  reader.onload = function(){ if(gvFiles[kind] === file) img.src = reader.result; };
+  reader.onload = function(){ if(gvIdPhoto === file) img.src = reader.result; };
   reader.readAsDataURL(file);
 }
 function openGetVerified(){
   if(verificationStatus() === 'none'){
-    setGvDoc(''); setGvFile('id', null); setGvFile('selfie', null);
+    setGvDoc(''); setGvFile(null);
     document.getElementById('gvError').textContent = '';
   }
   applyVerification();
@@ -4578,25 +4576,40 @@ document.getElementById('gvDocs').addEventListener('click', function(e){
   setGvDoc(b.getAttribute('data-doc'));
   document.getElementById('gvError').textContent = '';
 });
-[['id','gvIdBtn','gvIdFile'],['selfie','gvSelfieBtn','gvSelfieFile']].forEach(function(row){
-  var input = document.getElementById(row[2]);
-  document.getElementById(row[1]).addEventListener('click', function(){ input.click(); });
-  input.addEventListener('change', function(){
-    var file = input.files && input.files[0];
-    input.value = '';
-    if(!file) return;
-    var err = document.getElementById('gvError');
-    if(!/^image\//.test(file.type)){ err.textContent = t('gv_err_photo'); return; }
-    err.textContent = '';
-    setGvFile(row[0], file);
-  });
+var gvIdInput = document.getElementById('gvIdFile');
+function openGvIdPicker(){
+  /* No capture attribute: mobile browsers can offer Camera and Gallery together. */
+  gvIdInput.value = '';
+  gvIdInput.click();
+}
+document.getElementById('gvIdBtn').addEventListener('click', openGvIdPicker);
+gvIdInput.addEventListener('change', function(){
+  var file = gvIdInput.files && gvIdInput.files[0];
+  gvIdInput.value = '';
+  if(!file) return;
+  var err = document.getElementById('gvError');
+  if(!/^image\//.test(file.type)){ err.textContent = t('gv_err_photo'); return; }
+  err.textContent = '';
+  setGvFile(file);
+});
+document.getElementById('gvIdChange').addEventListener('click', function(){
+  var actions = document.getElementById('gvIdActions');
+  actions.hidden = !actions.hidden;
+});
+document.getElementById('gvIdReplace').addEventListener('click', function(){
+  document.getElementById('gvIdActions').hidden = true;
+  openGvIdPicker();
+});
+document.getElementById('gvIdRemove').addEventListener('click', function(){
+  setGvFile(null);
+  document.getElementById('gvError').textContent = '';
 });
 document.getElementById('gvSubmit').addEventListener('click', function(){
   var err = document.getElementById('gvError');
   if(!gvDoc){ err.textContent = t('gv_err_doc'); return; }
-  if(!gvFiles.id){ err.textContent = t('gv_err_id'); return; }
+  if(!gvIdPhoto){ err.textContent = t('gv_err_id'); return; }
   try{ saveVerification('review', gvDoc); }catch(e2){ err.textContent = t('gv_err_save'); return; }
-  setGvFile('id', null); setGvFile('selfie', null);
+  setGvFile(null);
   applyVerification();
   document.querySelector('#getVerifiedScreen .gv-scroll').scrollTop = 0;
   showToast(t('gv_submitted'));

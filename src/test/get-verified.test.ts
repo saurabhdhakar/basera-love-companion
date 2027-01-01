@@ -33,15 +33,24 @@ afterEach(() => {
   dom = null;
 });
 
-it('opens from the Account row and starts unverified', () => {
+it('opens with only the four requested documents and one native image picker', () => {
   const document = openGetVerified();
   expect(el(document, '#getVerifiedScreen').classList.contains('open')).toBe(true);
   expect(el(document, '#profileVerifiedBadge').hidden).toBe(true);
   expect(el(document, '#verifyRowStatus').textContent).toBe('Get Verified ›');
   expect(el(document, '#gvFormView').hidden).toBe(false);
+  expect(Array.from(document.querySelectorAll('#gvDocs .gv-doc')).map((b) => b.textContent)).toEqual([
+    'College / Student ID', 'Office / Employee ID', 'Voter ID', 'Driving License',
+  ]);
+  expect(document.querySelector('.gv-prototype-note')).toBeNull();
+  expect(document.querySelector('#gvSelfieBtn')).toBeNull();
+  expect(document.querySelector('[data-i18n="gv_id_label"]')).toBeNull();
+  expect(el(document, '#gvIdFile').getAttribute('accept')).toBe('image/*');
+  expect(el(document, '#gvIdFile').hasAttribute('capture')).toBe(false);
+  expect(document.querySelector('.gv-note')!.textContent).toContain('Used only for one-time account verification. Strictly confidential.');
 });
 
-it('needs a document type and an ID photo, but not a selfie, before submitting', () => {
+it('needs a document type and an ID photo before submitting', () => {
   const document = openGetVerified();
   el(document, '#gvSubmit').click();
   expect(status()).toBeUndefined();
@@ -65,12 +74,34 @@ it('needs a document type and an ID photo, but not a selfie, before submitting',
   expect(dom!.window.localStorage.getItem('basera_verification')).not.toContain('data:');
 });
 
+it('previews the ID and provides working Remove / Change controls', () => {
+  const document = openGetVerified();
+  chooseFile(document, '#gvIdFile', 'image/jpeg');
+  expect(el(document, '#gvIdBtn').classList.contains('has-file')).toBe(true);
+  expect(el(document, '#gvIdImg').hidden).toBe(false);
+  expect(el(document, '#gvIdChange').hidden).toBe(false);
+  expect(el(document, '#gvIdChange').textContent).toBe('Remove / Change');
+
+  el(document, '#gvIdChange').click();
+  expect(el(document, '#gvIdActions').hidden).toBe(false);
+  el(document, '#gvIdRemove').click();
+  expect(el(document, '#gvIdBtn').classList.contains('has-file')).toBe(false);
+  expect(el(document, '#gvIdImg').hidden).toBe(true);
+  expect(el(document, '#gvIdChange').hidden).toBe(true);
+  expect(el(document, '#gvIdActions').hidden).toBe(true);
+
+  chooseFile(document, '#gvIdFile', 'image/png');
+  el(document, '#gvIdChange').click();
+  el(document, '#gvIdReplace').click();
+  expect(el(document, '#gvIdActions').hidden).toBe(true);
+});
+
 it('shows the Verified User badge and "Verified ✓" only after approval', () => {
   const document = openGetVerified();
   el(document, '#gvSimulate').click();
   expect(status()).toBeUndefined();
 
-  el(document, '[data-doc="aadhaar"]').click();
+  el(document, '[data-doc="voter"]').click();
   chooseFile(document, '#gvIdFile', 'image/png');
   el(document, '#gvSubmit').click();
   el(document, '#gvSimulate').click();
