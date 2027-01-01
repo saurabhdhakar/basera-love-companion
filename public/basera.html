@@ -1419,6 +1419,7 @@ body,#chatsListScreen,#myAdsScreen,#profileScreen{padding-bottom:calc(96px + env
   </div>
   <div class="gv-scroll">
     <div id="gvFormView">
+      <p class="gv-prototype-note" data-i18n="gv_prototype">Demo flow: photos stay on this device and are not sent for review. Please use a sample image, not a real ID.</p>
       <div class="gv-card">
         <div class="gv-hero"><span class="gv-shield"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.500 4.500 5.500v5.200c0 4.600 3.200 8.900 7.500 10.300 4.300-1.400 7.500-5.700 7.500-10.300V5.500L12 2.500Z" fill="currentColor"/><path d="m8.500 12 2.400 2.400 4.600-4.800" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 data-i18n="gv_heading">Become a Verified User</h3></div>
         <ul class="gv-points">
@@ -2017,6 +2018,7 @@ var I18N = {
     toast_overflow_soon:"और विकल्प जल्द आ रहे हैं",
     toast_verify_soon:"वेरिफिकेशन फ्लो जल्द आ रहा है — फ्री रहेगा",
     ep_title:"प्रोफ़ाइल संपादित करें", ep_change_photo:"प्रोफ़ाइल फोटो बदलें", ep_name:"पूरा नाम", ep_name_ph:"अपना पूरा नाम लिखें",
+    gv_prototype:"डेमो फ्लो: फोटो केवल इस डिवाइस पर रहती हैं और समीक्षा के लिए नहीं भेजी जातीं। असली ID की जगह नमूना फोटो इस्तेमाल करें।",
     gv_title:"वेरिफाई करें", gv_optional:"वैकल्पिक", gv_heading:"वेरिफाइड यूज़र बनें", gv_point1:"अपनी प्रोफ़ाइल और रूम लिस्टिंग पर वेरिफाइड बैज पाएं", gv_point2:"मालिकों और किरायेदारों का 3 गुना ज़्यादा भरोसा पाएं", gv_point3:"आपकी ID 100% निजी रहती है और कभी सार्वजनिक नहीं दिखाई जाती",
     gv_doc_label:"कोई एक दस्तावेज़ चुनें", gv_doc_aadhaar:"आधार / वोटर ID", gv_doc_license:"ड्राइविंग लाइसेंस", gv_doc_work:"कॉलेज / ऑफिस ID", gv_id_label:"ID की फोटो", gv_id_upload:"ID की फोटो अपलोड करें", gv_id_hint:"फोटो लें या गैलरी से चुनें", gv_change:"बदलें",
     gv_selfie_label:"क्विक सेल्फी", gv_optional_small:"(वैकल्पिक)", gv_selfie_upload:"क्विक सेल्फी जोड़ें", gv_selfie_hint:"इससे पक्का होता है कि प्रोफ़ाइल आपकी ही है", gv_privacy:"केवल एक बार के अकाउंट वेरिफिकेशन के लिए। पूरी तरह गोपनीय।", gv_submit:"वेरिफिकेशन के लिए भेजें",
@@ -2269,6 +2271,7 @@ var I18N = {
     toast_overflow_soon:"More options coming soon",
     toast_verify_soon:"Verification flow coming soon — will stay free",
     ep_title:"Edit Profile", ep_change_photo:"Change Profile Photo", ep_name:"Full Name", ep_name_ph:"Enter your full name",
+    gv_prototype:"Demo flow: photos stay on this device and are not sent for review. Please use a sample image, not a real ID.",
     gv_title:"Get Verified", gv_optional:"Optional", gv_heading:"Become a Verified User", gv_point1:"Get a Verified Badge on your profile & room listings", gv_point2:"Build 3x higher trust with owners & tenants", gv_point3:"Your ID is kept 100% private and never shown publicly",
     gv_doc_label:"Choose one document", gv_doc_aadhaar:"Aadhaar / Voter ID", gv_doc_license:"Driving License", gv_doc_work:"College / Office ID", gv_id_label:"ID photo", gv_id_upload:"Upload ID Photo", gv_id_hint:"Take a photo or choose from gallery", gv_change:"Change",
     gv_selfie_label:"Quick Selfie", gv_optional_small:"(Optional)", gv_selfie_upload:"Add a Quick Selfie", gv_selfie_hint:"Helps confirm the profile is really you", gv_privacy:"Used only for one-time account verification. Strictly confidential.", gv_submit:"Submit for Verification",
@@ -4509,7 +4512,7 @@ function readVerification(){
   try{ v = JSON.parse(localStorage.getItem('basera_verification') || '{}'); }catch(err){ v = {}; }
   if(!v || typeof v !== 'object') v = {};
   var id = accountIdentity();
-  if(id && v.account && v.account !== id.id) return {};
+  if((v.account || '') !== (id ? id.id : '')) return {};
   return v;
 }
 function verificationStatus(){

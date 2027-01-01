@@ -30,3 +30,5 @@
 - Legal links open notices until the owner supplies official Terms and Conditions and Privacy Policy.
 - [x] Ola Maps key saved as OLA_MAPS_API_KEY; map resources and place search return results.
 - [ ] Imported from GitHub: banner rows and listing data from the old project are not in the code; waiting on the owner.
+
+- [x] Add optional Get Verified screen with document selection, photo previews, local review and simulated approval, and Account badge.
