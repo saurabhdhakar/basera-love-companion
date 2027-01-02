@@ -8,6 +8,13 @@
       "when": 1797829802586,
       "tag": "0000_create_home_banners",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798888361407,
+      "tag": "0001_create_support_chat_and_admin_roles",
+      "breakpoints": true
     }
   ]
 }

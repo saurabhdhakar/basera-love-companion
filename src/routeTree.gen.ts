@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminSupportRouteImport } from './routes/admin/support'
 import { Route as ApiPublicOlaTilesRouteImport } from './routes/api/public/ola-tiles'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSupportRoute = AdminSupportRouteImport.update({
+  id: '/admin/support',
+  path: '/admin/support',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicOlaTilesRoute = ApiPublicOlaTilesRouteImport.update({
@@ -25,27 +31,31 @@ const ApiPublicOlaTilesRoute = ApiPublicOlaTilesRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin/support': typeof AdminSupportRoute
   '/api/public/ola-tiles': typeof ApiPublicOlaTilesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin/support': typeof AdminSupportRoute
   '/api/public/ola-tiles': typeof ApiPublicOlaTilesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin/support': typeof AdminSupportRoute
   '/api/public/ola-tiles': typeof ApiPublicOlaTilesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/public/ola-tiles'
+  fullPaths: '/' | '/admin/support' | '/api/public/ola-tiles'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/public/ola-tiles'
-  id: '__root__' | '/' | '/api/public/ola-tiles'
+  to: '/' | '/admin/support' | '/api/public/ola-tiles'
+  id: '__root__' | '/' | '/admin/support' | '/api/public/ola-tiles'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminSupportRoute: typeof AdminSupportRoute
   ApiPublicOlaTilesRoute: typeof ApiPublicOlaTilesRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/support': {
+      id: '/admin/support'
+      path: '/admin/support'
+      fullPath: '/admin/support'
+      preLoaderRoute: typeof AdminSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/ola-tiles': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminSupportRoute: AdminSupportRoute,
   ApiPublicOlaTilesRoute: ApiPublicOlaTilesRoute,
 }
 export const routeTree = rootRouteImport
